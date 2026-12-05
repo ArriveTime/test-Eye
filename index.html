@@ -1,3058 +1,2106 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WizeCity.com | Every City Is a Game</title>
-<meta name="description" content="Explore America through WizeCity, a free interactive city exploration game. Discover local businesses, find the Golden Key, complete missions and explore all 50 states.">
-<meta name="keywords" content="WizeCity, city game, interactive advertising, golden key, local businesses, treasure hunt, virtual city, nationwide game">
-<meta name="robots" content="index,follow">
-<meta name="theme-color" content="#030914">
-<link rel="canonical" href="https://wizecity.com/">
-<meta property="og:title" content="WizeCity.com — Every City Is a Game">
-<meta property="og:description" content="50 States. Endless Adventures. Explore, discover and play for free.">
-<meta property="og:url" content="https://wizecity.com/">
-<meta property="og:type" content="website">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <!-- Primary SEO Meta Tags -->
+  <title>
+   BeverlyHillsFM.com | The Pulse of Beverly Hills | Live Audio, Local News, Rodeo Drive &amp; Aesthetic Medicine
+  </title>
+  <meta content="Independent Beverly Hills online audio, local information, lifestyle and community guide." name="title"/>
+  <meta content="Independent Beverly Hills online audio, local information, lifestyle and community guide." name="description"/>
+  <meta content="Beverly Hills FM, BeverlyHillsFM, Beverly Hills radio, Beverly Hills news, Rodeo Drive shopping, Beverly Hills podcasts, Beverly Hills doctors, Beverly Hills real estate, 90210 media" name="keywords"/>
+  <meta content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" name="robots"/>
+  <meta content="BeverlyHillsFM.com Broadcast Desk" name="author"/>
+  <link href="https://beverlyhillsfm.com/" rel="canonical"/>
+  <!-- Geo-Targeting Meta Tags -->
+  <meta content="US-CA" name="geo.region"/>
+  <meta content="Beverly Hills" name="geo.placename"/>
+  <meta content="34.0736;-118.4004" name="geo.position"/>
+  <meta content="34.0736, -118.4004" name="ICBM"/>
+  <!-- Open Graph / Social Media Tags -->
+  <meta content="website" property="og:type"/>
+  <meta content="https://beverlyhillsfm.com/" property="og:url"/>
+  <meta content="BeverlyHillsFM.com | The Pulse of Beverly Hills" property="og:title"/>
+  <meta content="Independent Beverly Hills online audio, local information, lifestyle and community guide." property="og:description"/>
+  <meta content="https://images.unsplash.com/photo-1577495508048-b635879837f1?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" property="og:image"/>
+  <meta content="BeverlyHillsFM.com" property="og:site_name"/>
+  <meta content="en_US" property="og:locale"/>
+  <!-- Twitter SEO Tags -->
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="https://beverlyhillsfm.com/" name="twitter:url"/>
+  <meta content="BeverlyHillsFM.com | The Pulse of Beverly Hills" name="twitter:title"/>
+  <meta content="Independent Beverly Hills online audio, local information, lifestyle and community guide." name="twitter:description"/>
+  <meta content="https://images.unsplash.com/photo-1577495508048-b635879837f1?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" name="twitter:image"/>
+  <!-- Structured Data JSON-LD Schema for Search Engines -->
+  <script type="application/ld+json">
+   {"@context":"https://schema.org","@type":"WebSite","name":"BeverlyHillsFM.com","url":"https://beverlyhillsfm.com/","description":"Independent online audio and local information guide"}
+  </script>
+  <style>
+   :root {
+      --bg-cream: #fbfbfa;
+      --bg-white: #ffffff;
+      --gold-bar: #b38e46;
+      --gold-dark: #8c6a23;
+      --gold-light: #d4af37;
+      --navy-top: #0a192f;
+      --navy-dark: #07101e;
+      --text-main: #222222;
+      --text-muted: #666666;
+      --text-light: #888888;
+      --border-color: #e2e2e0;
+      --disclaimer-bg: #f4f3ef;
+      --disclaimer-border: #b38e46;
+      --broadcast-red: #d32f2f;
+    }
 
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
 
-<style>
-:root{
---bg:#030914;
---panel:#091526;
---panel2:#101f35;
---cyan:#00efff;
---gold:#ffd45a;
---green:#38efa1;
---purple:#b58aff;
---red:#ff6984;
---blue:#398dff;
---text:#f2f7ff;
---muted:#adbed2;
---border:#25425b;
+    body {
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* Top Utility Bar */
+    .top-utility-bar {
+      background-color: var(--navy-top);
+      color: #ffffff;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.4rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+    }
+
+    .top-utility-right {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .top-utility-bar a {
+      color: #ffffff;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+
+    .top-utility-bar a:hover {
+      opacity: 0.8;
+    }
+
+    /* Header Logo & Live Radio Control Area */
+    header.main-header {
+      background-color: var(--bg-white);
+      padding: 1.5rem 2rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .header-content {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .brand-title {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 2.7rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: #1a2332;
+      line-height: 1;
+    }
+
+    .brand-title span {
+      color: var(--gold-bar);
+    }
+
+    .brand-sub {
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      letter-spacing: 0.38em;
+      text-transform: uppercase;
+      display: block;
+      margin-top: 5px;
+      font-weight: 700;
+    }
+
+    /* Header Radio Player Widget */
+    .header-player {
+      background: #f4f3ef;
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--gold-bar);
+      padding: 0.6rem 1.2rem;
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .live-indicator {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--broadcast-red);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .pulse-dot {
+      width: 10px;
+      height: 10px;
+      background-color: var(--broadcast-red);
+      border-radius: 50%;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(211, 47, 47, 0.7); }
+      70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(211, 47, 47, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(211, 47, 47, 0); }
+    }
+
+    .player-track-info {
+      font-size: 0.78rem;
+    }
+
+    .player-track-title {
+      font-weight: 700;
+      color: #111;
+    }
+
+    .player-track-subtitle {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .btn-play {
+      background: var(--navy-top);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      transition: background-color 0.2s;
+    }
+
+    .btn-play:hover {
+      background: var(--gold-bar);
+    }
+
+    /* Navigation Bar */
+    .main-nav {
+      background-color: var(--gold-bar);
+      border-top: 1px solid rgba(0,0,0,0.08);
+      border-bottom: 1px solid rgba(0,0,0,0.15);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    .nav-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.85rem 1rem;
+      display: inline-block;
+      transition: background-color 0.2s, color 0.2s;
+      white-space: nowrap;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      background-color: rgba(0,0,0,0.12);
+      color: #fff;
+    }
+
+    .nav-divider {
+      color: rgba(255, 255, 255, 0.4);
+      font-size: 0.8rem;
+    }
+
+    /* Live Broadcast & News Ticker */
+    .ticker-wrap {
+      width: 100%;
+      background: #111;
+      border-bottom: 1px solid var(--border-color);
+      overflow: hidden;
+      height: 36px;
+      display: flex;
+      align-items: center;
+    }
+
+    .ticker-head {
+      background: var(--gold-bar);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.7rem;
+      padding: 0 1.2rem;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      white-space: nowrap;
+      z-index: 2;
+    }
+
+    .ticker {
+      display: flex;
+      white-space: nowrap;
+      animation: ticker 38s linear infinite;
+    }
+
+    .ticker-item {
+      font-size: 0.8rem;
+      color: #ddd;
+      padding: 0 2rem;
+    }
+
+    .ticker-item span {
+      color: var(--gold-bar);
+      font-weight: bold;
+      margin-right: 0.5rem;
+    }
+
+    @keyframes ticker {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+
+    /* Main Container */
+    .page-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 1.8rem 1rem;
+    }
+
+    /* Layout Grid */
+    .layout-grid {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 2rem;
+    }
+
+    /* Hero Banner */
+    .hero-banner {
+      position: relative;
+      height: 420px;
+      background-image: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1577495508048-b635879837f1?auto=format&fit=crop&w=1400&q=80');
+      background-size: cover;
+      background-position: center;
+      border-radius: 2px;
+      margin-bottom: 2.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .hero-content {
+      color: #ffffff;
+      text-align: center;
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: var(--gold-bar);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.8rem;
+      margin-bottom: 0.8rem;
+      border-radius: 2px;
+    }
+
+    .hero-title {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 2.3rem;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      text-shadow: 1px 2px 4px rgba(0,0,0,0.8);
+      margin-bottom: 0.4rem;
+      line-height: 1.2;
+    }
+
+    .hero-subtitle {
+      font-size: 1.15rem;
+      font-family: Georgia, serif;
+      font-weight: 300;
+      opacity: 0.95;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+    }
+
+    /* Section Headings */
+    .section-title-wrap {
+      border-bottom: 2px solid #111;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .section-title {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #111;
+    }
+
+    /* Story Grid */
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .story-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s;
+    }
+
+    .story-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+
+    .story-img {
+      height: 160px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+
+    .audio-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(10, 25, 47, 0.9);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 2px;
+      letter-spacing: 0.05em;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .story-body {
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .story-headline {
+      font-family: Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #111;
+      margin-bottom: 0.6rem;
+      text-decoration: none;
+    }
+
+    .story-headline:hover {
+      color: var(--gold-bar);
+    }
+
+    .story-excerpt {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+      margin-bottom: 1rem;
+    }
+
+    .btn-read {
+      margin-top: auto;
+      color: var(--gold-bar);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-read:hover {
+      color: var(--gold-dark);
+    }
+
+    /* Podcast / On-Demand Audio Grid */
+    .podcast-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .podcast-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      padding: 1rem;
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .podcast-thumb {
+      width: 90px;
+      height: 90px;
+      background-size: cover;
+      background-position: center;
+      border-radius: 2px;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .podcast-info h4 {
+      font-family: Georgia, serif;
+      font-size: 0.98rem;
+      color: #111;
+      margin-bottom: 0.2rem;
+    }
+
+    .podcast-meta {
+      font-size: 0.72rem;
+      color: var(--gold-bar);
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+
+    .podcast-desc {
+      font-size: 0.78rem;
+      color: #555;
+      margin-bottom: 0.5rem;
+    }
+
+    .btn-listen-sm {
+      background: var(--navy-top);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.25rem 0.6rem;
+      border: none;
+      border-radius: 2px;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-listen-sm:hover {
+      background: var(--gold-bar);
+    }
+
+    /* Sidebar Styling */
+    .sidebar-widget {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      padding: 1.2rem;
+      margin-bottom: 1.8rem;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+    }
+
+    .widget-title {
+      font-family: Georgia, serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 2px solid #111;
+      padding-bottom: 0.4rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .social-thumb {
+      aspect-ratio: 1;
+      background-size: cover;
+      background-position: center;
+      border-radius: 2px;
+      transition: opacity 0.2s;
+    }
+
+    .social-thumb:hover {
+      opacity: 0.85;
+    }
+
+    /* Schedule Widget */
+    .schedule-list {
+      list-style: none;
+    }
+
+    .schedule-item {
+      padding: 0.6rem 0;
+      border-bottom: 1px dashed var(--border-color);
+      font-size: 0.8rem;
+    }
+
+    .schedule-item:last-child {
+      border-bottom: none;
+    }
+
+    .schedule-time {
+      font-weight: 700;
+      color: var(--gold-bar);
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+    }
+
+    .schedule-show {
+      font-weight: 600;
+      color: #111;
+    }
+
+    /* Rodeo Drive Section */
+    .rodeo-box {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      padding: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .rodeo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+    }
+
+    .rodeo-cat-title {
+      font-family: Georgia, serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--gold-bar);
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 0.4rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .rodeo-list {
+      list-style: none;
+    }
+
+    .rodeo-list li {
+      margin-bottom: 0.7rem;
+      font-size: 0.82rem;
+    }
+
+    .rodeo-list a {
+      color: #222;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .rodeo-list a:hover {
+      color: var(--gold-bar);
+    }
+
+    .rodeo-address {
+      display: block;
+      color: #777;
+      font-size: 0.72rem;
+    }
+
+    /* Doctor Roster */
+    .doctor-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      padding: 1.2rem;
+      display: flex;
+      gap: 1.2rem;
+      margin-bottom: 1rem;
+      align-items: center;
+    }
+
+    .doctor-avatar {
+      width: 75px;
+      height: 75px;
+      border-radius: 50%;
+      background-size: cover;
+      background-position: center;
+      border: 2px solid var(--gold-bar);
+      flex-shrink: 0;
+    }
+
+    .doctor-info h4 {
+      font-family: Georgia, serif;
+      font-size: 1.05rem;
+      color: #111;
+    }
+
+    .doctor-spec {
+      color: var(--gold-bar);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.3rem;
+    }
+
+    .doctor-desc {
+      font-size: 0.8rem;
+      color: #555;
+      margin-bottom: 0.5rem;
+    }
+
+    .btn-gold-sm {
+      background: var(--gold-bar);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.3rem 0.7rem;
+      border: none;
+      border-radius: 2px;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .btn-gold-sm:hover {
+      background: var(--gold-dark);
+    }
+
+    /* Contact & Feature Banner */
+    .contact-banner {
+      background: linear-gradient(135deg, #1a2332, #0a192f);
+      color: #fff;
+      padding: 2rem;
+      border-radius: 2px;
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .contact-banner h3 {
+      font-family: Georgia, serif;
+      font-size: 1.6rem;
+      margin-bottom: 0.5rem;
+      color: var(--gold-bar);
+    }
+
+    .contact-banner p {
+      font-size: 0.88rem;
+      color: #ccc;
+      max-width: 650px;
+      margin: 0 auto 1.2rem auto;
+    }
+
+    .contact-email {
+      color: var(--gold-bar);
+      font-weight: 700;
+      font-size: 1.1rem;
+      text-decoration: underline;
+    }
+
+    /* Legal Disclaimer */
+    .legal-disclaimer {
+      background: var(--disclaimer-bg);
+      border: 1px solid var(--disclaimer-border);
+      padding: 1.5rem;
+      font-size: 0.78rem;
+      color: #555;
+      line-height: 1.5;
+      margin-bottom: 2rem;
+    }
+
+    .legal-disclaimer h5 {
+      color: var(--gold-dark);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--navy-dark);
+      color: #888888;
+      border-top: 3px solid var(--gold-bar);
+      padding: 2rem;
+      font-size: 0.78rem;
+    }
+
+    .footer-content {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .footer-links a {
+      color: #aaa;
+      text-decoration: none;
+      margin: 0 0.5rem;
+    }
+
+    .footer-links a:hover {
+      color: #fff;
+    }
+
+    .sponsor-logos {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .sponsor-badge {
+      background: #ffffff;
+      padding: 0.2rem 0.5rem;
+      border-radius: 2px;
+      font-size: 0.65rem;
+      font-weight: 800;
+      color: #111;
+      letter-spacing: 0.05em;
+    }
+
+    /* Modal Styling */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 1.5rem;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal {
+      background: #ffffff;
+      border: 2px solid var(--gold-bar);
+      max-width: 600px;
+      width: 100%;
+      padding: 2rem;
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #555;
+    }
+
+    .modal-title {
+      font-family: Georgia, serif;
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: #111;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+      color: #333;
+    }
+
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%;
+      padding: 0.6rem;
+      border: 1px solid #ccc;
+      border-radius: 2px;
+    }
+
+    /* Audio Player Audio Tag hidden */
+    audio {
+      display: none;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 992px) {
+      .layout-grid {
+        grid-template-columns: 1fr;
+      }
+      .story-grid, .rodeo-grid, .podcast-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .story-grid, .rodeo-grid, .podcast-row {
+        grid-template-columns: 1fr;
+      }
+      .brand-title {
+        font-size: 2rem;
+      }
+      .nav-link {
+        padding: 0.6rem 0.6rem;
+        font-size: 0.72rem;
+      }
+      .top-utility-bar {
+        flex-direction: column;
+        gap: 0.4rem;
+        text-align: center;
+      }
+      .hero-title {
+        font-size: 1.6rem;
+      }
+      .header-content {
+        justify-content: center;
+      }
+    }
+  
+/* New feature styles */
+button,.btn{
+  display:inline-block;
+  border:1px solid var(--gold);
+  background:var(--navy);
+  color:white;
+  padding:9px 14px;
+  border-radius:4px;
+  cursor:pointer;
+  text-decoration:none
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-margin:0;
-background:var(--bg);
-color:var(--text);
-font-family:Outfit,Arial,sans-serif;
-font-size:16px;
-line-height:1.55;
+button:hover,.btn:hover{
+  background:#795b24
 }
-button,input,select,textarea{font:inherit}
-button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
-button{cursor:pointer}
-button:disabled{opacity:.45;cursor:not-allowed}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
-outline:3px solid var(--gold);
-outline-offset:3px;
+  outline:3px solid #1684d5;
+  outline-offset:3px
 }
-a{color:var(--cyan)}
-h1,h2,h3,p{margin:0 0 12px}
-h1,h2{font-family:Orbitron,Arial,sans-serif}
-h2{font-size:1.2rem}
-h3{font-size:1.08rem}
-small,.muted{color:var(--muted)}
-header{
-background:#050d19;
-border-bottom:1px solid var(--border);
-padding:14px 4%;
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:15px;
-flex-wrap:wrap;
-}
-.logo{
-font-family:Orbitron,Arial,sans-serif;
-font-size:clamp(20px,3vw,31px);
-font-weight:900;
-letter-spacing:2px;
-color:var(--cyan);
-text-decoration:none;
-text-shadow:0 0 20px #00efff55;
-}
-.logo span{color:white}
-.logo em{color:var(--gold);font-style:normal}
-nav{display:flex;gap:16px;flex-wrap:wrap}
-nav a{text-decoration:none;color:var(--text);font-size:.92rem}
-nav a:hover{color:var(--cyan)}
-.hero{
-position:relative;
-min-height:420px;
-display:grid;
-place-items:center;
-text-align:center;
-padding:65px 20px;
-background:
-linear-gradient(90deg,#020711eb,#02071185,#020711db),
-url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1920&q=85') center/cover,
-#0a1d38;
-border-bottom:1px solid var(--border);
-}
-.hero-content{max-width:1050px}
-.hero h1{
-font-size:clamp(29px,5vw,62px);
-line-height:1.2;
-color:white;
-text-shadow:0 0 25px #00efff44;
-}
-.hero h1 span{color:var(--cyan)}
-.hero p{font-size:clamp(17px,2vw,23px)}
-.eyebrow{
-font-family:Orbitron,Arial,sans-serif;
-color:var(--gold);
-letter-spacing:3px;
-font-size:.85rem;
-margin-bottom:20px;
-}
-.hero-key{
-font-size:70px;
-filter:drop-shadow(0 0 20px #ffd45a99);
-animation:float 4s ease-in-out infinite;
-}
-@keyframes float{50%{transform:translateY(-9px)}}
-.btn{
-display:inline-flex;
-align-items:center;
-justify-content:center;
-gap:7px;
-padding:11px 17px;
-min-height:45px;
-border:1px solid var(--border);
-border-radius:9px;
-background:var(--panel2);
-color:var(--text);
-text-decoration:none;
-font-weight:600;
-transition:.2s;
-}
-.btn:hover{border-color:var(--cyan);background:#17314a}
-.primary{
-background:var(--cyan);
-border-color:var(--cyan);
-color:#00141b;
-}
-.primary:hover{background:#a0fbff;color:#00141b}
 .gold{
-background:var(--gold);
-color:#211600;
-border-color:var(--gold);
+  color:#e0c58e
 }
-.gold:hover{background:#ffe79a;color:#211600}
-.danger{border-color:var(--red);color:var(--red)}
-.full{width:100%}
-.actions{display:flex;gap:9px;flex-wrap:wrap}
-.container{width:min(1680px,96%);margin:auto}
-.section{padding:30px 0}
-.panel{
-background:linear-gradient(145deg,var(--panel),#060e1b);
-border:1px solid var(--border);
-border-radius:15px;
-padding:17px;
-box-shadow:0 8px 30px #0004;
-min-width:0;
+.wrap{
+  max-width:1250px;
+  margin:auto;
+  padding:18px
 }
-.panel h2{color:var(--cyan)}
-.grid{display:grid;gap:15px}
-.stats{
-grid-template-columns:repeat(6,minmax(0,1fr));
-margin-top:20px;
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));
+  gap:16px
 }
-.stat{
-text-align:center;
-background:var(--panel);
-border:1px solid var(--border);
-border-radius:12px;
-padding:15px 8px;
+.card{
+  background:white;
+  border:1px solid var(--line);
+  padding:16px;
+  border-radius:5px;
+  overflow:hidden
 }
-.stat strong{
-display:block;
-font-family:Orbitron,Arial,sans-serif;
-color:var(--gold);
-font-size:clamp(18px,2vw,27px);
+.card h3{
+  margin:8px 0
 }
-.stat span{font-size:.83rem;color:var(--muted)}
-.location-grid{
-display:grid;
-grid-template-columns:1fr 1fr 1.5fr 1fr;
-gap:12px;
-align-items:end;
+.card img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+  border-radius:3px
 }
-label{display:block;font-weight:600;margin-bottom:5px}
-input,select,textarea{
-width:100%;
-padding:12px;
-border:1px solid var(--border);
-border-radius:8px;
-background:#050e1d;
-color:var(--text);
-min-height:45px;
+.small{
+  font-size:.9em;
+  color:#555
 }
-textarea{min-height:110px;resize:vertical}
-.field{margin-bottom:12px}
-.status{
-margin-top:14px;
-padding:12px;
-border:1px solid var(--border);
-background:#071e2c;
-border-radius:8px;
-color:var(--cyan);
+.dark .small,footer .small{
+  color:#d4dbe5
 }
-.game-grid{
-display:grid;
-grid-template-columns:285px minmax(0,1fr) 290px;
-gap:15px;
-align-items:start;
+.row{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  align-items:center
 }
-.map-wrap{
-position:relative;
-overflow:hidden;
-border:1px solid var(--border);
-border-radius:12px;
+.player{
+  position:sticky;
+  bottom:0;
+  z-index:6;
+  background:#0a192f;
+  color:white;
+  padding:10px;
+  border-top:3px solid var(--gold);
+  display:flex;
+  gap:12px;
+  align-items:center;
+  flex-wrap:wrap;
+  justify-content:center
 }
-#map{height:520px;background:#102137;z-index:1}
-.leaflet-tile{
-filter:brightness(.7) saturate(.7) contrast(1.15);
+.player audio{
+  max-width:100%;
+  height:40px
 }
-.leaflet-control-attribution{font-size:10px!important}
-.map-title{
-padding:10px;
-background:#081b2b;
-color:var(--cyan);
-font-weight:700;
+.section{
+  margin:32px 0
 }
-.map-marker{
-display:grid;
-place-items:center;
-width:36px;
-height:36px;
-border:2px solid var(--cyan);
-border-radius:50%;
-background:#061323;
-box-shadow:0 0 14px #00efff77;
-font-size:19px;
+.contrast .small{
+  color:#222
 }
-.map-marker.done{
-border-color:#728298;
-box-shadow:none;
-opacity:.65;
+.contrast .dark .small,.contrast footer .small{
+  color:white
 }
-.player-marker{
-width:25px;
-height:25px;
-border:4px solid white;
-border-radius:50%;
-background:var(--blue);
-box-shadow:0 0 18px var(--cyan);
+iframe{
+  width:100%;
+  height:360px;
+  border:0
 }
-.legend{
-display:flex;
-gap:15px;
-flex-wrap:wrap;
-font-size:.8rem;
-color:var(--muted);
-padding:10px 0;
+details{
+  margin:12px 0
 }
-.dice-area{
-display:flex;
-justify-content:center;
-align-items:center;
-gap:18px;
-padding:18px;
-flex-wrap:wrap;
+.skip{
+  position:absolute;
+  left:-999px
 }
-.dice{
-width:82px;
-height:82px;
-border-radius:22px;
-border:2px solid var(--gold);
-background:#162137;
-color:var(--gold);
-font-size:58px;
-box-shadow:0 0 22px #ffd45a44;
-line-height:1;
+.skip:focus{
+  left:8px;
+  top:8px;
+  background:white;
+  color:black;
+  z-index:20
 }
-.dice.rolling{animation:shake .15s linear infinite}
-@keyframes shake{
-25%{transform:rotate(-12deg)}
-75%{transform:rotate(12deg)}
+@media(max-width:600px){
+  nav{
+  position:static
 }
-.moves{
-font-family:Orbitron,Arial,sans-serif;
-font-size:1.1rem;
-color:var(--cyan);
+.player{
+  position:static
 }
-.progress{
-height:10px;
-border-radius:12px;
-background:#223247;
-overflow:hidden;
-margin:6px 0 13px;
-}
-.progress div{
-height:100%;
-border-radius:12px;
-transition:width .3s;
-}
-.bar-row{
-display:flex;
-justify-content:space-between;
-font-size:.85rem;
-}
-.career-card{
-border:1px solid var(--purple);
-border-radius:10px;
-padding:12px;
-margin-bottom:15px;
-background:#1b1732;
-}
-.career-card strong{color:var(--purple)}
-.action-menu{display:grid;gap:8px}
-.action-menu button{text-align:left;justify-content:flex-start}
-.log{
-max-height:230px;
-overflow:auto;
-font-size:.83rem;
-}
-.log div{
-padding:8px 0;
-border-bottom:1px solid #ffffff12;
-}
-.log time{color:var(--cyan);font-size:.72rem}
-.business-list{
-max-height:490px;
-overflow:auto;
-display:grid;
-gap:9px;
-margin-top:12px;
-}
-.business-card{
-background:#101f32;
-border:1px solid var(--border);
-border-radius:10px;
-padding:12px;
-}
-.business-card h3{margin-bottom:4px}
-.business-card.done{border-color:#47735f}
-.business-card p{font-size:.85rem;margin-bottom:8px}
-.business-card .btn{font-size:.82rem;padding:8px 12px}
-.business-icon{font-size:23px;margin-right:5px}
-.chip{
-display:inline-block;
-font-size:.73rem;
-border:1px solid var(--border);
-padding:4px 8px;
-border-radius:20px;
-color:var(--muted);
-margin:3px 3px 3px 0;
-}
-.feature-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-.feature-card{
-border:1px solid var(--border);
-border-radius:14px;
-overflow:hidden;
-background:var(--panel);
-}
-.feature-image{
-height:175px;
-background-size:cover;
-background-position:center;
-display:grid;
-place-items:center;
-font-size:56px;
-}
-.feature-body{padding:16px}
-.feature-body h3{color:var(--cyan)}
-.feature-body p{color:var(--muted);font-size:.9rem}
-.passport-grid{
-display:grid;
-grid-template-columns:repeat(auto-fill,minmax(95px,1fr));
-gap:8px;
-}
-.state-badge{
-border:1px solid var(--border);
-border-radius:9px;
-padding:10px 4px;
-text-align:center;
-background:#0b192b;
-color:var(--muted);
-font-size:.78rem;
-}
-.state-badge strong{
-display:block;
-font-family:Orbitron,Arial,sans-serif;
-font-size:1.1rem;
-}
-.state-badge.earned{
-background:#163b31;
-border-color:var(--green);
-color:var(--green);
-}
-.mission-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-.mission{
-background:#0e1b2d;
-border:1px solid var(--border);
-border-radius:12px;
-padding:17px;
-}
-.mission strong{color:var(--gold)}
-.mission p{font-size:.9rem;color:var(--muted)}
-.sponsor-banner{
-background:
-linear-gradient(90deg,#071225f5,#071225ad),
-url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1400&q=80') center/cover,
-#13243b;
-border:1px solid var(--gold);
-border-radius:16px;
-padding:30px;
-}
-.sponsor-label{
-color:var(--gold);
-font-size:.78rem;
-letter-spacing:2px;
-font-weight:700;
-}
-.advertiser-grid{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:20px;
-}
-dialog{
-width:min(94vw,570px);
-max-height:88vh;
-overflow:auto;
-color:var(--text);
-background:#091728;
-border:1px solid var(--cyan);
-border-radius:16px;
-padding:23px;
-box-shadow:0 0 45px #00efff33;
-}
-dialog::backdrop{background:#000c;backdrop-filter:blur(5px)}
-dialog h2{color:var(--cyan)}
-.dialog-actions{display:grid;gap:9px;margin-top:18px}
-.dialog-close{
-float:right;
-border:1px solid var(--border);
-background:#15253a;
-color:white;
-border-radius:8px;
-padding:7px 13px;
+.hero{
+  min-height:250px
 }
 footer{
-padding:30px 4%;
-background:#02060c;
-border-top:1px solid var(--border);
-color:var(--muted);
-font-size:.87rem;
+  padding-bottom:24px
 }
-footer details{margin:12px 0}
-footer summary{cursor:pointer;color:var(--text)}
-footer p{max-width:1100px}
-.large-text{font-size:20px}
-.high-contrast{
---bg:#000;
---panel:#000;
---panel2:#151515;
---text:#fff;
---muted:#fff;
---border:#fff;
---cyan:#00ffff;
---gold:#ffff00;
-}
-.high-contrast .panel,.high-contrast .stat,.high-contrast .business-card{
-background:#000;
-}
-.high-contrast .leaflet-tile{filter:none}
-@media(max-width:1150px){
-.game-grid{grid-template-columns:240px minmax(0,1fr)}
-.right-panel{grid-column:1/-1}
-.action-menu{grid-template-columns:repeat(3,1fr)}
-.feature-grid{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:760px){
-header{justify-content:center;text-align:center}
-nav{justify-content:center}
-.hero{min-height:350px;padding:35px 15px}
-.location-grid{grid-template-columns:1fr 1fr}
-.stats{grid-template-columns:repeat(3,1fr)}
-.game-grid{grid-template-columns:1fr}
-.right-panel{grid-column:auto}
-.map-panel{order:-1}
-#map{height:380px}
-.action-menu{grid-template-columns:1fr 1fr}
-.mission-grid,.advertiser-grid{grid-template-columns:1fr}
-}
-@media(max-width:420px){
-.location-grid,.feature-grid{grid-template-columns:1fr}
-.action-menu{grid-template-columns:1fr}
-.panel{padding:12px}
-#map{height:320px}
+
 }
 @media(prefers-reduced-motion:reduce){
-*,*::before,*::after{
-animation:none!important;
-transition:none!important;
-scroll-behavior:auto!important;
-}
-}
-</style>
-</head>
-
-<body>
-
-<header>
-<a class="logo" href="#home">WIZE<span>CITY</span><em>.COM</em></a>
-<nav aria-label="Main navigation">
-<a href="#play">Play Game</a>
-<a href="#missions">Missions</a>
-<a href="#passport">Passport</a>
-<a href="#advertise">Advertise</a>
-<a href="#information">Information</a>
-</nav>
-<div class="actions">
-<button class="btn" id="textButton" aria-label="Toggle larger text">A+</button>
-<button class="btn" id="contrastButton" aria-label="Toggle high contrast">◐</button>
-<button class="btn" id="soundButton">Sound Off</button>
-</div>
-</header>
-
-<section class="hero" id="home">
-<div class="hero-content">
-<div class="hero-key" aria-hidden="true">🔑</div>
-<div class="eyebrow">NEXUS — NATIONWIDE EDITION</div>
-<h1>EVERY CITY <span>IS A GAME.</span></h1>
-<p>Every Business Is an Adventure.</p>
-<p style="color:var(--gold);font-weight:700">
-50 STATES • ENDLESS ADVENTURES
-</p>
-<div class="actions" style="justify-content:center;margin-top:22px">
-<a class="btn primary" href="#play">🎮 Start Playing Free</a>
-<button class="btn gold" id="heroHelp">How to Play</button>
-</div>
-<p style="font-size:.88rem;margin-top:20px;color:#d1deec">
-No registration • No purchase required • Play from anywhere
-</p>
-</div>
-</section>
-
-<main class="container">
-
-<div class="grid stats">
-<div class="stat"><strong id="points">0</strong><span>Quest Points</span></div>
-<div class="stat"><strong id="keys">0</strong><span>Golden Keys</span></div>
-<div class="stat"><strong id="visits">0</strong><span>Virtual Discoveries</span></div>
-<div class="stat"><strong id="statesCount">0/50</strong><span>States Explored</span></div>
-<div class="stat"><strong id="level">1</strong><span>Player Level</span></div>
-<div class="stat"><strong id="playTime">00:00</strong><span>Quest Time</span></div>
-</div>
-
-<section class="section" id="play">
-<div class="panel">
-<h2>🌎 Choose Your City</h2>
-<p class="muted">
-Explore your hometown or travel virtually anywhere in America.
-</p>
-
-<form id="locationForm">
-<div class="location-grid">
-
-<div>
-<label for="playerName">Player Nickname</label>
-<input id="playerName" maxlength="24" value="Explorer" autocomplete="off">
-</div>
-
-<div>
-<label for="stateSelect">Select State</label>
-<select id="stateSelect">
-<option value="">Any US State</option>
-</select>
-</div>
-
-<div>
-<label for="locationInput">City or ZIP Code</label>
-<input id="locationInput" placeholder="Williamsburg, VA or 23185">
-</div>
-
-<div>
-<label for="transport">Virtual Transportation</label>
-<select id="transport">
-<option value="walk">🚶 Walking</option>
-<option value="bike">🚲 Bicycle +1 move</option>
-<option value="car">🚗 Car +2 moves</option>
-</select>
-</div>
-
-</div>
-
-<div class="actions" style="margin-top:15px">
-<button class="btn primary" id="startButton" type="submit">Initialize Quest</button>
-<button class="btn" type="button" id="gpsButton">📍 Use My Location</button>
-<button class="btn" type="button" id="practiceButton">🎮 Practice Mode</button>
-<button class="btn" type="button" id="randomButton">🎲 Surprise City</button>
-</div>
-</form>
-
-<div class="status" id="status" role="status" aria-live="polite">
-Welcome to WizeCity. Select a city or enter a ZIP code to begin.
-</div>
-</div>
-</section>
-
-<div class="game-grid">
-
-<aside class="panel">
-<h2>Player Command</h2>
-
-<div class="career-card">
-<small>YOUR CAREER</small>
-<div style="font-size:25px" id="careerIcon">🧭</div>
-<strong id="careerName">Civilian Explorer</strong>
-<p id="rankName" class="muted">New Recruit</p>
-</div>
-
-<div class="bar-row"><span>Life</span><span id="lifeText">100/100</span></div>
-<div class="progress"><div id="lifeBar" style="width:100%;background:var(--red)"></div></div>
-
-<div class="bar-row"><span>Reserve</span><span id="reserveText">50/100</span></div>
-<div class="progress"><div id="reserveBar" style="width:50%;background:var(--purple)"></div></div>
-
-<div class="bar-row"><span>Career XP</span><span id="xpText">0</span></div>
-<div class="progress"><div id="xpBar" style="width:0;background:var(--cyan)"></div></div>
-
-<div class="bar-row"><span>Clues Found</span><strong id="clues">0</strong></div>
-<div class="bar-row"><span>Simulation Reports</span><strong id="reports">0</strong></div>
-<div class="bar-row"><span>Protection</span><strong id="protection">Inactive</strong></div>
-
-<hr style="border:0;border-top:1px solid var(--border);margin:16px 0">
-
-<h3>Player Avatar</h3>
-<select id="avatar" aria-label="Choose avatar">
-<option value="🧭">🧭 Explorer</option>
-<option value="👩">👩 Female Avatar</option>
-<option value="👨">👨 Male Avatar</option>
-<option value="🤖">🤖 Robot Avatar</option>
-<option value="🕵️">🕵️ Detective</option>
-<option value="🦸">🦸 Hero</option>
-</select>
-
-<div class="actions" style="margin:15px 0">
-<button class="btn full" id="careerButton">🎓 Career Center</button>
-<button class="btn full" id="restoreButton">❤️ Restore Life</button>
-<button class="btn full" id="reserveButton">⚡ Restore Reserve</button>
-</div>
-
-<h3>Activity Stream</h3>
-<div class="log" id="activity" role="log" aria-live="polite"></div>
-</aside>
-
-<section class="panel map-panel">
-<div class="map-title" id="mapTitle">UNITED STATES — SELECT YOUR CITY</div>
-
-<div class="map-wrap">
-<div id="map" aria-label="Interactive virtual city game map"></div>
-</div>
-
-<div class="legend">
-<span>🔵 Virtual player</span>
-<span>🟢 Discoverable location</span>
-<span>✓ Searched location</span>
-</div>
-
-<div class="dice-area">
-<button class="dice" id="diceButton" aria-label="Roll the dice">⚄</button>
-<div>
-<div class="moves">MOVES: <strong id="moves">0</strong></div>
-<small id="diceResult">Roll the dice to begin exploring.</small>
-</div>
-<button class="btn gold" id="clueButton">🔍 Get a Clue</button>
-</div>
-
-<div class="status" id="questStatus" aria-live="polite">
-The Golden Key is waiting to be discovered.
-</div>
-
-<div class="actions" style="margin-top:12px">
-<button class="btn primary" id="nextQuestButton">🔑 New Golden Key Quest</button>
-<button class="btn" id="centerButton">Center Map</button>
-<button class="btn" id="rescanButton">Rescan Businesses</button>
-</div>
-
-<p class="muted" style="font-size:.83rem;margin-top:15px">
-All movement is virtual. Never enter private property or use the game while driving.
-</p>
-
-</section>
-
-<aside class="panel right-panel">
-<h2>World Actions</h2>
-<div class="action-menu">
-<button class="btn" id="helpButton">❔ How to Play</button>
-<button class="btn" id="dailyButton">🎁 Daily Bonus</button>
-<button class="btn" id="policeButton">🛡️ Simulated Police</button>
-<button class="btn" id="lawyerButton">⚖️ Simulated Lawyer</button>
-<button class="btn" id="hideButton">👁️ Virtual Safe House</button>
-<button class="btn" id="eventButton">⚡ Mystery Encounter</button>
-<button class="btn" id="leaderButton">🏆 Personal Records</button>
-<button class="btn" id="saveButton">💾 Save Progress</button>
-</div>
-
-<hr style="border:0;border-top:1px solid var(--border);margin:18px 0">
-
-<h2>Local Discoveries</h2>
-<p class="muted" id="businessCount">No locations loaded.</p>
-
-<input id="businessFilter" placeholder="Filter businesses" aria-label="Filter businesses">
-
-<div class="business-list" id="businessList">
-<p class="muted">Start a quest to discover local businesses and attractions.</p>
-</div>
-
-</aside>
-</div>
-
-<section class="section">
-<h2>Explore the WizeCity Universe</h2>
-
-<div class="grid feature-grid">
-
-<article class="feature-card">
-<div class="feature-image" style="background-image:linear-gradient(#00102055,#00102055),url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=800&q=80')">🌆</div>
-<div class="feature-body">
-<h3>City Explorer</h3>
-<p>Discover restaurants, shops, landmarks and entertainment across America.</p>
-<a class="btn full" href="#play">Explore Cities</a>
-</div>
-</article>
-
-<article class="feature-card">
-<div class="feature-image" style="background-image:linear-gradient(#00102055,#00102055),url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=800&q=80')">🔑</div>
-<div class="feature-body">
-<h3>The Golden Key</h3>
-<p>Follow clues, explore locations and discover the hidden virtual key.</p>
-<button class="btn full" id="featureQuest">Start a Quest</button>
-</div>
-</article>
-
-<article class="feature-card">
-<div class="feature-image" style="background-image:linear-gradient(#00102066,#00102066),url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80')">🎓</div>
-<div class="feature-body">
-<h3>Career Academy</h3>
-<p>Become a virtual police officer, lawyer, graduate or business entrepreneur.</p>
-<button class="btn full" id="featureCareer">Choose Career</button>
-</div>
-</article>
-
-<article class="feature-card">
-<div class="feature-image" style="background-image:linear-gradient(#00102055,#00102055),url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=80')">🏆</div>
-<div class="feature-body">
-<h3>American Passport</h3>
-<p>Collect state achievements and build your personal nationwide exploration record.</p>
-<a class="btn full" href="#passport">View Passport</a>
-</div>
-</article>
-
-</div>
-</section>
-
-<section class="section" id="missions">
-<h2>⚡ Daily Missions</h2>
-<p class="muted">Complete challenges to earn additional virtual quest points.</p>
-<div class="grid mission-grid" id="missionList"></div>
-</section>
-
-<section class="section">
-<div class="sponsor-banner">
-<div class="sponsor-label">INTERACTIVE ADVERTISING DEMONSTRATION</div>
-<h2 style="font-size:1.6rem;margin-top:12px;color:var(--gold)">
-The Restaurant Discovery Challenge
-</h2>
-<p>Experience how a local business can become part of the adventure.</p>
-<p>Complete a sample restaurant trivia mission and earn 100 virtual points.</p>
-<button class="btn gold" id="sponsorMission">Play Sample Mission</button>
-<p class="muted" style="font-size:.8rem;margin-top:12px">
-Illustrative campaign only. No actual advertiser or restaurant sponsorship is represented.
-</p>
-</div>
-</section>
-
-<section class="section" id="passport">
-<div class="panel">
-<h2>🇺🇸 Your American Passport</h2>
-<p class="muted">
-Complete a real-location Golden Key quest in each state to unlock its badge.
-</p>
-<div class="progress">
-<div id="passportProgress" style="width:0;background:var(--green)"></div>
-</div>
-<p id="passportSummary">0 of 50 states completed.</p>
-<div class="passport-grid" id="passportGrid"></div>
-<h3 style="margin-top:20px">Your Cities</h3>
-<div id="cityHistory" class="muted">No completed cities yet.</div>
-</div>
-</section>
-
-<section class="section">
-<div class="panel">
-<h2>🏆 Achievement Center</h2>
-<div class="grid mission-grid" id="achievementList"></div>
-</div>
-</section>
-
-<section class="section" id="advertise">
-<div class="panel">
-<div class="eyebrow">WIZECITY BUSINESS NETWORK</div>
-<h2>Turn Your Business Into an Adventure</h2>
-<p class="muted">
-Interactive advertising designed around discovery, entertainment and voluntary customer engagement.
-</p>
-
-<div class="advertiser-grid">
-<div>
-<div class="feature-image" style="border-radius:12px;height:230px;background-image:linear-gradient(#00102044,#00102044),url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=80')">🏢</div>
-
-<h3 style="margin-top:18px;color:var(--gold)">Advertising Opportunities</h3>
-<p>📍 Featured business locations</p>
-<p>🔑 Sponsored Golden Key missions</p>
-<p>🎁 Promotional offers and rewards</p>
-<p>🧠 Interactive product trivia</p>
-<p>🌎 Local and nationwide campaigns</p>
-<p>⭐ Business discovery experiences</p>
-
-<p class="muted">
-Paid campaigns are a planned service. No advertising payment is collected by this version.
-</p>
-</div>
-
-<div>
-<h3>Create a Business Campaign Proposal</h3>
-
-<form id="advertiserForm">
-<div class="field">
-<label for="businessName">Business Name</label>
-<input id="businessName" required maxlength="100">
-</div>
-<div class="field">
-<label for="businessCity">City and State</label>
-<input id="businessCity" required maxlength="100">
-</div>
-<div class="field">
-<label for="businessWebsite">Business Website (Optional)</label>
-<input id="businessWebsite" type="url" placeholder="https://">
-</div>
-<div class="field">
-<label for="businessType">Campaign Type</label>
-<select id="businessType">
-<option>Free Listing Inquiry</option>
-<option>Sponsored Golden Key Mission</option>
-<option>Featured Business Location</option>
-<option>Interactive Trivia Campaign</option>
-<option>National Advertising Campaign</option>
-</select>
-</div>
-<div class="field">
-<label for="businessMessage">Campaign Description</label>
-<textarea id="businessMessage" maxlength="1500" placeholder="Describe your business and advertising goals."></textarea>
-</div>
-<button class="btn primary full" type="submit">Generate Campaign Proposal</button>
-<p class="muted" style="font-size:.8rem;margin-top:10px">
-Creates a downloadable proposal on your device. It does not submit information or activate advertising.
-</p>
-</form>
-</div>
-</div>
-</div>
-</section>
-
-</main>
-
-<footer id="information">
-<div class="logo" style="font-size:22px">WIZE<span>CITY</span><em>.COM</em></div>
-<p>Every City Is a Game. Every Business Is an Adventure.</p>
-<p>Free virtual exploration across America.</p>
-
-<details>
-<summary>Game Rules and Terms</summary>
-<p>WizeCity is a virtual entertainment and business discovery platform. Points, achievements, careers and rewards are fictional and have no monetary value. No purchase is required. There are no cash prizes, gambling stakes or real-world professional qualifications.</p>
-<p>All police, legal and mystery encounters are fictional simulations. They are not associated with real businesses, actual criminal incidents or real emergency services.</p>
-<p>Never use WizeCity while driving. Physical travel, purchases and business visits are not required.</p>
-</details>
-
-<details>
-<summary>Privacy Information</summary>
-<p>Game progress and preferences are stored in your browser's local storage. No WizeCity account is required. This version does not operate a central player database or advertising tracking system.</p>
-<p>External mapping, geographic search, font and image services may receive your IP address, search terms or geographic coordinates when requested. Optional GPS location is requested only after you choose the location button. Your game saves may contain the selected virtual city coordinates.</p>
-<p>External websites have their own privacy practices. You may delete locally saved game data using the button below.</p>
-<button class="btn danger" id="resetButton">Delete My Saved Game</button>
-</details>
-
-<details>
-<summary>Business Listings and Advertising</summary>
-<p>Business listings are obtained from community-maintained OpenStreetMap data. Listings may be incomplete, inaccurate or outdated. A listing does not imply sponsorship, affiliation or endorsement.</p>
-<p>Advertising demonstrations are clearly labeled. Actual paid campaigns require approval and separate arrangements.</p>
-</details>
-
-<details>
-<summary>Map and Data Credits</summary>
-<p>Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>.</p>
-<p>Mapping interface: Leaflet. Business data: Overpass API. Location lookup: Zippopotam.us and Open-Meteo. Illustrative photography: Unsplash.</p>
-<p>External services are subject to availability and usage limits. Practice mode remains available when business data cannot be loaded.</p>
-</details>
-
-<p>© <span id="year"></span> WizeCity.com. All rights reserved.</p>
-</footer>
-
-<dialog id="modal" aria-labelledby="modalHeading">
-<button class="dialog-close" id="closeModal" aria-label="Close dialog">✕</button>
-<h2 id="modalHeading">WizeCity</h2>
-<div id="modalBody"></div>
-<div class="dialog-actions" id="modalActions"></div>
-</dialog>
-
-<script>
-"use strict";
-
-/* =========================================================
-   WIZECITY NATIONWIDE EDITION
-   Single-file browser game
-========================================================= */
-
-const $ = id => document.getElementById(id);
-
-const STORAGE_KEY = "wizecity_nationwide_v1";
-
-const STATES = [
-["AL","Alabama","Montgomery",32.3777,-86.3006],
-["AK","Alaska","Juneau",58.3019,-134.4197],
-["AZ","Arizona","Phoenix",33.4484,-112.074],
-["AR","Arkansas","Little Rock",34.7465,-92.2896],
-["CA","California","Sacramento",38.5816,-121.4944],
-["CO","Colorado","Denver",39.7392,-104.9903],
-["CT","Connecticut","Hartford",41.7658,-72.6734],
-["DE","Delaware","Dover",39.1582,-75.5244],
-["FL","Florida","Tallahassee",30.4383,-84.2807],
-["GA","Georgia","Atlanta",33.749,-84.388],
-["HI","Hawaii","Honolulu",21.3069,-157.8583],
-["ID","Idaho","Boise",43.615,-116.2023],
-["IL","Illinois","Springfield",39.7817,-89.6501],
-["IN","Indiana","Indianapolis",39.7684,-86.1581],
-["IA","Iowa","Des Moines",41.5868,-93.625],
-["KS","Kansas","Topeka",39.0473,-95.6752],
-["KY","Kentucky","Frankfort",38.2009,-84.8733],
-["LA","Louisiana","Baton Rouge",30.4515,-91.1871],
-["ME","Maine","Augusta",44.3106,-69.7795],
-["MD","Maryland","Annapolis",38.9784,-76.4922],
-["MA","Massachusetts","Boston",42.3601,-71.0589],
-["MI","Michigan","Lansing",42.7325,-84.5555],
-["MN","Minnesota","Saint Paul",44.9537,-93.09],
-["MS","Mississippi","Jackson",32.2988,-90.1848],
-["MO","Missouri","Jefferson City",38.5767,-92.1735],
-["MT","Montana","Helena",46.5891,-112.0391],
-["NE","Nebraska","Lincoln",40.8136,-96.7026],
-["NV","Nevada","Carson City",39.1638,-119.7674],
-["NH","New Hampshire","Concord",43.2081,-71.5376],
-["NJ","New Jersey","Trenton",40.2171,-74.7429],
-["NM","New Mexico","Santa Fe",35.687,-105.9378],
-["NY","New York","Albany",42.6526,-73.7562],
-["NC","North Carolina","Raleigh",35.7796,-78.6382],
-["ND","North Dakota","Bismarck",46.8083,-100.7837],
-["OH","Ohio","Columbus",39.9612,-82.9988],
-["OK","Oklahoma","Oklahoma City",35.4676,-97.5164],
-["OR","Oregon","Salem",44.9429,-123.0351],
-["PA","Pennsylvania","Harrisburg",40.2732,-76.8867],
-["RI","Rhode Island","Providence",41.824,-71.4128],
-["SC","South Carolina","Columbia",34.0007,-81.0348],
-["SD","South Dakota","Pierre",44.3683,-100.351],
-["TN","Tennessee","Nashville",36.1627,-86.7816],
-["TX","Texas","Austin",30.2672,-97.7431],
-["UT","Utah","Salt Lake City",40.7608,-111.891],
-["VT","Vermont","Montpelier",44.2601,-72.5754],
-["VA","Virginia","Richmond",37.5407,-77.436],
-["WA","Washington","Olympia",47.0379,-122.9007],
-["WV","West Virginia","Charleston",38.3498,-81.6326],
-["WI","Wisconsin","Madison",43.0731,-89.4012],
-["WY","Wyoming","Cheyenne",41.14,-104.8202],
-["DC","District of Columbia","Washington",38.9072,-77.0369]
-];
-
-const CAREERS = {
-civilian:{name:"Civilian Explorer",icon:"🧭"},
-policeStudent:{name:"Police Academy Cadet",icon:"🎓"},
-police:{name:"Virtual Police Officer",icon:"🛡️"},
-lawStudent:{name:"Law School Student",icon:"📚"},
-lawyer:{name:"Virtual Attorney",icon:"⚖️"},
-college:{name:"College Student",icon:"🎓"},
-graduate:{name:"Virtual College Graduate",icon:"🏅"},
-businessStudent:{name:"Business Academy Student",icon:"📊"},
-entrepreneur:{name:"Virtual Entrepreneur",icon:"🏢"}
-};
-
-const EDUCATION = {
-policeStudent:{
-graduate:"police",
-question:"What is an important responsibility of a police officer?",
-answers:["Protect public safety and respect rights","Ignore all laws","Guarantee convictions"],
-correct:0
-},
-lawStudent:{
-graduate:"lawyer",
-question:"What is the purpose of due process?",
-answers:["Eliminate hearings","Protect fair legal procedures","Guarantee every lawsuit succeeds"],
-correct:1
-},
-college:{
-graduate:"graduate",
-question:"Which is a reliable research practice?",
-answers:["Trust every rumor","Avoid checking sources","Compare credible sources"],
-correct:2
-},
-businessStudent:{
-graduate:"entrepreneur",
-question:"What helps a business build long-term customer trust?",
-answers:["Honest advertising and reliable service","Hidden fees","False promises"],
-correct:0
-}
-};
-
-function localDate(){
-const d=new Date();
-return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-}
-
-function freshGame(){
-return {
-name:"Explorer",
-avatar:"🧭",
-transport:"walk",
-points:0,
-keys:0,
-visits:0,
-life:100,
-reserve:50,
-clues:0,
-reports:0,
-xp:0,
-career:"civilian",
-educationProgress:0,
-protectionUntil:0,
-safeUntil:0,
-moves:0,
-seconds:0,
-location:null,
-pois:[],
-keyId:null,
-won:false,
-practice:false,
-practiceKeys:0,
-realKeys:0,
-states:[],
-cities:[],
-daily:{
-date:localDate(),
-visits:0,
-keys:0,
-trivia:0,
-claimed:[],
-bonus:false,
-sponsor:false
-},
-logs:[],
-records:[],
-sound:false,
-largeText:false,
-contrast:false
-};
-}
-
-let game=freshGame();
-
-let map=null;
-let markers=null;
-let playerMarker=null;
-let busy=false;
-let rolling=false;
-let storageAvailable=true;
-
-const poiCache=new Map();
-
-function restoreSavedGame(){
-try{
-const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null");
-if(saved && typeof saved==="object"){
-game={...freshGame(),...saved};
-game.daily={...freshGame().daily,...saved.daily};
-if(!Array.isArray(game.pois))game.pois=[];
-if(!Array.isArray(game.states))game.states=[];
-if(!Array.isArray(game.cities))game.cities=[];
-if(!Array.isArray(game.logs))game.logs=[];
-if(!Array.isArray(game.records))game.records=[];
-if(!CAREERS[game.career])game.career="civilian";
-}
-}catch(e){
-game=freshGame();
-}
-}
-
-function saveGame(){
-try{
-localStorage.setItem(STORAGE_KEY,JSON.stringify(game));
-storageAvailable=true;
-return true;
-}catch(e){
-storageAvailable=false;
-return false;
-}
-}
-
-function dailyReset(){
-if(game.daily.date!==localDate()){
-game.daily={
-date:localDate(),
-visits:0,
-keys:0,
-trivia:0,
-claimed:[],
-bonus:false,
-sponsor:false
-};
-}
-}
-
-function setStatus(message){
-$("status").textContent=message;
-}
-
-function questMessage(message){
-$("questStatus").textContent=message;
-speak(message);
-}
-
-function log(message){
-game.logs.unshift({
-time:new Date().toLocaleTimeString([],{
-hour:"2-digit",
-minute:"2-digit"
-}),
-message
-});
-game.logs=game.logs.slice(0,60);
-renderLog();
-}
-
-function renderLog(){
-$("activity").replaceChildren();
-game.logs.forEach(item=>{
-const row=document.createElement("div");
-const time=document.createElement("time");
-time.textContent=item.time+" ";
-row.append(time,document.createTextNode(item.message));
-$("activity").appendChild(row);
-});
-}
-
-function speak(message){
-if(!game.sound || !("speechSynthesis" in window))return;
-try{
-speechSynthesis.cancel();
-const utterance=new SpeechSynthesisUtterance(message);
-utterance.rate=.95;
-speechSynthesis.speak(utterance);
-}catch(e){}
-}
-
-function award(points,xp=0){
-game.points+=points;
-game.xp+=xp;
-updateUI();
-}
-
-function playerLevel(){
-return 1+Math.floor(game.points/500);
-}
-
-function rank(){
-const level=playerLevel();
-if(level>=30)return "WizeCity Legend";
-if(level>=20)return "National Master";
-if(level>=12)return "Elite Explorer";
-if(level>=7)return "City Specialist";
-if(level>=3)return "Experienced Explorer";
-return "New Recruit";
-}
-
-function timeString(seconds){
-const minutes=Math.floor(seconds/60);
-return String(minutes).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0");
-}
-
-function updateUI(){
-dailyReset();
-$("points").textContent=game.points.toLocaleString();
-$("keys").textContent=game.keys;
-$("visits").textContent=game.visits;
-$("statesCount").textContent=game.states.filter(s=>s!=="DC").length+"/50";
-$("level").textContent=playerLevel();
-$("playTime").textContent=timeString(game.seconds);
-$("moves").textContent=game.moves;
-$("lifeText").textContent=game.life+"/100";
-$("reserveText").textContent=game.reserve+"/100";
-$("xpText").textContent=game.xp;
-$("lifeBar").style.width=game.life+"%";
-$("reserveBar").style.width=game.reserve+"%";
-$("xpBar").style.width=(game.xp%100)+"%";
-$("clues").textContent=game.clues;
-$("reports").textContent=game.reports;
-$("protection").textContent=game.protectionUntil>Date.now()?"Active":"Inactive";
-$("careerName").textContent=CAREERS[game.career].name;
-$("careerIcon").textContent=CAREERS[game.career].icon;
-$("rankName").textContent=rank();
-$("diceButton").disabled=busy||rolling||!game.pois.length||game.won||game.life<=0||game.moves>0;
-$("clueButton").disabled=busy||!game.pois.length||game.won;
-$("nextQuestButton").disabled=busy||!game.pois.length;
-$("rescanButton").disabled=busy||!game.location||game.practice;
-$("startButton").disabled=busy;
-$("gpsButton").disabled=busy;
-$("practiceButton").disabled=busy;
-$("randomButton").disabled=busy;
-$("businessCount").textContent=game.pois.length
-?game.pois.filter(p=>p.searched).length+" of "+game.pois.length+" locations searched"
-:"No locations loaded.";
-renderMissions();
-renderPassport();
-renderAchievements();
-saveGame();
-}
-
-function applyPreferences(){
-document.body.classList.toggle("large-text",game.largeText);
-document.body.classList.toggle("high-contrast",game.contrast);
-$("soundButton").textContent=game.sound?"Sound On":"Sound Off";
-$("textButton").setAttribute("aria-pressed",String(game.largeText));
-$("contrastButton").setAttribute("aria-pressed",String(game.contrast));
-$("soundButton").setAttribute("aria-pressed",String(game.sound));
-}
-
-function createButton(text,callback,style=""){
-const button=document.createElement("button");
-button.type="button";
-button.className="btn "+style;
-button.textContent=text;
-button.addEventListener("click",callback);
-return button;
-}
-
-function paragraph(text){
-const p=document.createElement("p");
-p.textContent=text;
-return p;
-}
-
-function showModal(title,content,actions=[]){
-$("modalHeading").textContent=title;
-$("modalBody").replaceChildren();
-$("modalActions").replaceChildren();
-
-if(typeof content==="string"){
-$("modalBody").appendChild(paragraph(content));
-}else{
-$("modalBody").appendChild(content);
-}
-
-actions.forEach(action=>{
-$("modalActions").appendChild(createButton(
-action.label,
-action.run,
-action.style||""
-));
-});
-
-$("modalActions").appendChild(createButton("Close",closeModal));
-
-if(!$("modal").open)$("modal").showModal();
-}
-
-function closeModal(){
-if($("modal").open)$("modal").close();
-}
-
-function notice(title,message){
-showModal(title,message);
-}
-
-function howToPlay(){
-const box=document.createElement("div");
-[
-"1. Enter a US city or ZIP code, select a state, or choose Practice Mode.",
-"2. Initialize your quest. WizeCity discovers mapped businesses and attractions.",
-"3. Roll the dice to receive virtual moves.",
-"4. Select a map marker or a business from the discovery list.",
-"5. Search the location to earn points and discover clues.",
-"6. Follow the clues to find the Golden Key and earn 500 points.",
-"7. Complete daily missions, advance your virtual career and collect state badges.",
-"8. Start another quest or explore a different city.",
-"Everything happens virtually. No purchase, website click or physical visit is required."
-].forEach(t=>box.appendChild(paragraph(t)));
-showModal("How to Play WizeCity",box);
-}
-
-/* =========================================================
-   MAP SYSTEM
-========================================================= */
-
-function initializeMap(){
-if(typeof L==="undefined"){
-$("map").textContent="Map unavailable. You can still play using the location list.";
-return;
-}
-try{
-map=L.map("map",{
-scrollWheelZoom:false,
-zoomControl:true
-}).setView([39.5,-98.35],4);
-
-const tiles=L.tileLayer(
-"https://tile.openstreetmap.org/{z}/{x}/{y}.png",
-{
-maxZoom:19,
-attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'
-}
-).addTo(map);
-
-let tileWarning=false;
-tiles.on("tileerror",()=>{
-if(!tileWarning){
-tileWarning=true;
-log("Some map tiles are unavailable. The discovery list remains playable.");
-}
-});
-
-markers=L.layerGroup().addTo(map);
-
-window.addEventListener("resize",()=>{
-if(map)map.invalidateSize();
-});
-}catch(e){
-map=null;
-$("map").textContent="Map unavailable. Use the discovery list to play.";
-}
-}
-
-function renderMap(fit=false){
-if(!map||!markers)return;
-markers.clearLayers();
-
-if(playerMarker){
-map.removeLayer(playerMarker);
-playerMarker=null;
-}
-
-if(!game.location)return;
-
-const position=game.playerPosition||[
-game.location.lat,
-game.location.lon
-];
-
-playerMarker=L.marker(position,{
-icon:L.divIcon({
-className:"",
-html:'<div class="player-marker"></div>',
-iconSize:[25,25],
-iconAnchor:[12,12]
-}),
-title:"Virtual player position"
-}).addTo(map);
-
-const bounds=L.latLngBounds([position]);
-
-game.pois.forEach(poi=>{
-if(!Number.isFinite(poi.lat)||!Number.isFinite(poi.lon))return;
-
-const element=document.createElement("div");
-element.className="map-marker"+(poi.searched?" done":"");
-element.textContent=poi.searched?"✓":poi.icon;
-
-const marker=L.marker([poi.lat,poi.lon],{
-title:poi.name,
-alt:poi.name,
-icon:L.divIcon({
-className:"",
-html:element,
-iconSize:[36,36],
-iconAnchor:[18,18]
-})
-}).addTo(markers);
-
-const tooltip=document.createElement("span");
-tooltip.textContent=poi.name;
-marker.bindTooltip(tooltip);
-marker.on("click",()=>openEncounter(poi.id));
-bounds.extend([poi.lat,poi.lon]);
-});
-
-if(fit){
-map.fitBounds(bounds.pad(.12),{maxZoom:15});
-}
-}
-
-function centerMap(){
-if(!map||!game.location)return;
-const bounds=L.latLngBounds([
-[game.location.lat,game.location.lon]
-]);
-game.pois.forEach(p=>bounds.extend([p.lat,p.lon]));
-map.fitBounds(bounds.pad(.12),{maxZoom:15});
-}
-
-/* =========================================================
-   GEOGRAPHIC LOOKUP
-========================================================= */
-
-async function fetchJSON(url,options={},timeout=12000){
-const controller=new AbortController();
-const timer=setTimeout(()=>controller.abort(),timeout);
-try{
-const response=await fetch(url,{
-...options,
-signal:controller.signal
-});
-if(!response.ok)throw new Error("Service returned "+response.status);
-return await response.json();
-}finally{
-clearTimeout(timer);
-}
-}
-
-function findState(value){
-const text=String(value||"").trim().toLowerCase();
-return STATES.find(s=>
-s[0].toLowerCase()===text||
-s[1].toLowerCase()===text
-);
-}
-
-function capitalLocation(state){
-return {
-lat:state[3],
-lon:state[4],
-city:state[2],
-state:state[0],
-label:state[2]+", "+state[0]
-};
-}
-
-function validCoordinates(lat,lon){
-return Number.isFinite(lat)&&Number.isFinite(lon)&&
-Math.abs(lat)<=90&&Math.abs(lon)<=180;
-}
-
-async function locatePlace(input,stateCode){
-const value=input.trim();
-const selected=findState(stateCode);
-
-if(!value){
-if(selected)return capitalLocation(selected);
-throw new Error("Enter a city or ZIP code, or select a state.");
-}
-
-if(/^\d{5}$/.test(value)){
-const data=await fetchJSON(
-"https://api.zippopotam.us/us/"+value
-);
-const p=data.places&&data.places[0];
-if(!p)throw new Error("ZIP code not found.");
-
-if(selected&&p["state abbreviation"]!==selected[0]){
-throw new Error("The ZIP code does not match the selected state.");
-}
-
-const lat=Number(p.latitude);
-const lon=Number(p.longitude);
-
-if(!validCoordinates(lat,lon))throw new Error("Invalid location data.");
-
-return {
-lat,lon,
-city:p["place name"],
-state:p["state abbreviation"],
-label:p["place name"]+", "+p["state abbreviation"],
-zip:value
-};
-}
-
-const parts=value.split(",");
-const city=parts[0].trim();
-const typedState=parts[1]?findState(parts[1]):null;
-
-if(parts[1]&&!typedState){
-throw new Error("Enter a recognized US state name or abbreviation.");
-}
-
-if(selected&&typedState&&selected[0]!==typedState[0]){
-throw new Error("The typed state does not match the selected state.");
-}
-
-const wanted=selected||typedState;
-
-if(wanted&&city.toLowerCase()===wanted[2].toLowerCase()){
-return capitalLocation(wanted);
-}
-
-const url=new URL("https://geocoding-api.open-meteo.com/v1/search");
-url.searchParams.set("name",city);
-url.searchParams.set("count","100");
-url.searchParams.set("language","en");
-url.searchParams.set("format","json");
-url.searchParams.set("countryCode","US");
-
-const data=await fetchJSON(url.toString());
-
-const results=(data.results||[]).filter(r=>{
-if(r.country_code!=="US")return false;
-if(wanted&&String(r.admin1).toLowerCase()!==wanted[1].toLowerCase())return false;
-return validCoordinates(Number(r.latitude),Number(r.longitude));
-});
-
-const exact=results.filter(r=>
-String(r.name).toLowerCase()===city.toLowerCase()
-);
-
-const result=exact[0]||results[0];
-
-if(!result)throw new Error("City not found. Try a ZIP code or select a state capital.");
-
-const state=findState(result.admin1);
-
-return {
-lat:Number(result.latitude),
-lon:Number(result.longitude),
-city:result.name,
-state:state?state[0]:"",
-label:result.name+", "+(state?state[0]:result.admin1||"USA")
-};
-}
-
-function milesBetween(lat1,lon1,lat2,lon2){
-const rad=x=>x*Math.PI/180;
-const dLat=rad(lat2-lat1);
-const dLon=rad(lon2-lon1);
-const a=Math.sin(dLat/2)**2+
-Math.cos(rad(lat1))*Math.cos(rad(lat2))*Math.sin(dLon/2)**2;
-return 3958.76*2*Math.asin(Math.sqrt(Math.min(1,a)));
-}
-
-function compass(lat1,lon1,lat2,lon2){
-const rad=x=>x*Math.PI/180;
-const y=Math.sin(rad(lon2-lon1))*Math.cos(rad(lat2));
-const x=Math.cos(rad(lat1))*Math.sin(rad(lat2))-
-Math.sin(rad(lat1))*Math.cos(rad(lat2))*Math.cos(rad(lon2-lon1));
-const angle=(Math.atan2(y,x)*180/Math.PI+360)%360;
-return ["north","northeast","east","southeast","south","southwest","west","northwest"][Math.round(angle/45)%8];
-}
-
-/* =========================================================
-   REAL BUSINESS DISCOVERY
-========================================================= */
-
-const OVERPASS_ENDPOINTS=[
-"https://overpass-api.de/api/interpreter",
-"https://overpass.kumi.systems/api/interpreter"
-];
-
-function classify(tags){
-if(tags.historic)return {category:"Historic landmark",icon:"🏛️"};
-if(tags.tourism)return {category:String(tags.tourism).replace(/_/g," "),icon:"📸"};
-if(tags.amenity==="restaurant")return {category:"Restaurant",icon:"🍽️"};
-if(tags.amenity==="cafe")return {category:"Cafe",icon:"☕"};
-if(tags.amenity==="fast_food")return {category:"Fast food",icon:"🍔"};
-if(tags.amenity==="cinema")return {category:"Cinema",icon:"🎬"};
-if(tags.amenity==="theatre")return {category:"Theatre",icon:"🎭"};
-if(tags.amenity==="library")return {category:"Library",icon:"📚"};
-if(tags.amenity==="ice_cream")return {category:"Ice cream",icon:"🍦"};
-if(tags.shop)return {category:String(tags.shop).replace(/_/g," ")+" shop",icon:"🛍️"};
-if(tags.leisure)return {category:String(tags.leisure).replace(/_/g," "),icon:"🌳"};
-return {category:String(tags.amenity||"Local attraction").replace(/_/g," "),icon:"📍"};
-}
-
-function safeWebsite(value){
-try{
-const url=new URL(value);
-if(url.protocol==="https:"||url.protocol==="http:")return url.href;
-}catch(e){}
-return "";
-}
-
-function normalizePOIs(elements,location){
-const seen=new Set();
-const results=[];
-
-elements.forEach(el=>{
-const tags=el.tags||{};
-const name=String(tags.name||"").trim();
-const lat=el.lat??el.center?.lat;
-const lon=el.lon??el.center?.lon;
-
-if(!name||!validCoordinates(lat,lon))return;
-if(tags.access==="private"||tags.access==="no")return;
-if(tags.disused==="yes"||tags.abandoned==="yes")return;
-
-const key=name.toLowerCase()+"|"+lat.toFixed(4)+"|"+lon.toFixed(4);
-if(seen.has(key))return;
-seen.add(key);
-
-const category=classify(tags);
-
-results.push({
-id:el.type+"-"+el.id,
-name,
-lat,
-lon,
-category:category.category,
-icon:category.icon,
-address:[
-[tags["addr:housenumber"],tags["addr:street"]].filter(Boolean).join(" "),
-tags["addr:city"],
-tags["addr:state"]
-].filter(Boolean).join(", "),
-website:safeWebsite(tags.website||tags["contact:website"]||""),
-phone:tags.phone||tags["contact:phone"]||"",
-distance:milesBetween(location.lat,location.lon,lat,lon),
-searched:false,
-practice:false
-});
-});
-
-return results.sort((a,b)=>a.distance-b.distance);
-}
-
-async function queryBusinesses(location,miles){
-const radius=Math.round(miles*1609.344);
-const around="(around:"+radius+","+location.lat+","+location.lon+")";
-
-const query=`
-[out:json][timeout:18];
-(
-nwr["shop"]["name"]${around};
-nwr["amenity"~"^(restaurant|cafe|fast_food|ice_cream|cinema|theatre|arts_centre|library|marketplace)$"]["name"]${around};
-nwr["tourism"~"^(museum|attraction|gallery|viewpoint|hotel|aquarium|zoo)$"]["name"]${around};
-nwr["historic"]["name"]${around};
-nwr["leisure"~"^(park|garden|sports_centre)$"]["name"]${around};
-);
-out center tags 600;
-`;
-
-let lastError;
-
-for(const endpoint of OVERPASS_ENDPOINTS){
-try{
-const data=await fetchJSON(endpoint,{
-method:"POST",
-headers:{
-"Content-Type":"application/x-www-form-urlencoded;charset=UTF-8"
-},
-body:new URLSearchParams({data:query}).toString()
-},23000);
-
-if(!Array.isArray(data.elements))throw new Error("Invalid directory response.");
-if(data.remark&&!data.elements.length)throw new Error("Directory query incomplete.");
-
-return normalizePOIs(data.elements,location);
-}catch(e){
-lastError=e;
-}
-}
-
-throw lastError||new Error("Business service unavailable.");
-}
-
-function shuffled(items){
-const result=[...items];
-for(let i=result.length-1;i>0;i--){
-const j=Math.floor(Math.random()*(i+1));
-[result[i],result[j]]=[result[j],result[i]];
-}
-return result;
-}
-
-async function discoverBusinesses(location,force=false){
-const cacheKey=location.lat.toFixed(3)+","+location.lon.toFixed(3);
-const cached=poiCache.get(cacheKey);
-
-if(!force&&cached&&Date.now()-cached.time<600000){
-return cached.items.map(p=>({...p,searched:false}));
-}
-
-let best=[];
-let successes=0;
-
-for(const radius of [1,5,15,50]){
-setStatus("Discovering businesses within "+radius+" miles of "+location.label+"...");
-
-try{
-const results=await queryBusinesses(location,radius);
-successes++;
-if(results.length>best.length)best=results;
-if(best.length>=12)break;
-}catch(e){
-log("The "+radius+"-mile directory search was unavailable.");
-if(!successes&&!best.length)break;
-}
-}
-
-if(!best.length){
-if(!successes)throw new Error("Live business directory is temporarily unavailable.");
-return [];
-}
-
-const selected=shuffled(best.slice(0,100)).slice(0,30);
-
-poiCache.set(cacheKey,{
-time:Date.now(),
-items:selected
-});
-
-return selected.map(p=>({...p,searched:false}));
-}
-
-/* =========================================================
-   QUEST INITIALIZATION
-========================================================= */
-
-function syncProfile(){
-game.name=$("playerName").value.trim().slice(0,24)||"Explorer";
-game.transport=$("transport").value;
-game.avatar=$("avatar").value;
-}
-
-function setBusy(value){
-busy=value;
-updateUI();
-}
-
-function setupQuest(location,pois,practice=false){
-game.location=location;
-game.pois=pois.map(p=>({...p,searched:false}));
-game.practice=practice;
-game.playerPosition=[location.lat,location.lon];
-game.moves=0;
-game.won=false;
-game.clues=0;
-game.life=100;
-game.reserve=Math.max(50,game.reserve);
-game.keyId=game.pois.length
-?game.pois[Math.floor(Math.random()*game.pois.length)].id
-:null;
-
-$("mapTitle").textContent=location.label.toUpperCase()+
-(practice?" — FICTIONAL PRACTICE MODE":" — GOLDEN KEY QUEST");
-
-$("businessFilter").value="";
-renderBusinesses();
-renderMap(true);
-
-questMessage(game.pois.length
-?"The Golden Key is hidden at one of "+game.pois.length+" locations. Roll the dice!"
-:"No locations available. Try another city or Practice Mode.");
-
-log("Quest initialized: "+location.label+(practice?" (practice)":""));
-updateUI();
-}
-
-async function beginLocation(location){
-setBusy(true);
-try{
-syncProfile();
-
-const pois=await discoverBusinesses(location);
-
-if(!pois.length){
-setStatus("No mapped businesses were found. Try a nearby city or Practice Mode.");
-showModal("No Business Data",
-"No named locations were returned. You can choose another city or start a clearly fictional practice quest.",
-[
-{label:"Start Practice Quest",run:()=>{closeModal();startPractice(location);},style:"primary"}
-]);
-return;
-}
-
-setupQuest(location,pois,false);
-setStatus("Quest ready in "+location.label+". "+pois.length+" mapped locations loaded.");
-}catch(e){
-setStatus(e.message+" You can still play in Practice Mode.");
-showModal("Directory Unavailable",e.message,[
-{label:"Play Practice Mode",run:()=>{closeModal();startPractice(location);},style:"primary"}
-]);
-}finally{
-setBusy(false);
-}
-}
-
-async function initializeQuest(event){
-if(event)event.preventDefault();
-if(busy)return;
-
-setBusy(true);
-setStatus("Locating your selected city...");
-
-try{
-const location=await locatePlace(
-$("locationInput").value,
-$("stateSelect").value
-);
-await beginLocation(location);
-}catch(e){
-setStatus(e.message||"Location lookup failed.");
-}finally{
-setBusy(false);
-}
-}
-
-function startPractice(location=null){
-if(busy)return;
-syncProfile();
-
-const selected=findState($("stateSelect").value);
-const center=location||game.location||
-capitalLocation(selected||findState("VA"));
-
-const practiceLocation={
-...center,
-label:"Practice World near "+center.city
-};
-
-const names=[
-["Practice Cafe","Cafe","☕"],
-["Practice Bookshop","Bookshop","📚"],
-["Practice Cinema","Cinema","🎬"],
-["Practice Museum","Museum","🏛️"],
-["Practice Pizza Shop","Restaurant","🍕"],
-["Practice Market","Market","🛍️"],
-["Practice Art Gallery","Gallery","🎨"],
-["Practice Garden","Garden","🌳"],
-["Practice Hotel","Hotel","🏨"],
-["Practice Bakery","Bakery","🥐"],
-["Practice Technology Center","Technology","💻"],
-["Practice Music Hall","Entertainment","🎵"]
-];
-
-const pois=names.map((item,i)=>{
-const angle=i/names.length*Math.PI*2;
-const radius=.003+(i%3)*.002;
-return {
-id:"practice-"+i,
-name:item[0],
-category:item[1],
-icon:item[2],
-lat:center.lat+Math.sin(angle)*radius,
-lon:center.lon+Math.cos(angle)*radius/Math.max(.3,Math.cos(center.lat*Math.PI/180)),
-address:"Fictional game location",
-website:"",
-phone:"",
-distance:0,
-searched:false,
-practice:true
-};
-});
-
-setupQuest(practiceLocation,pois,true);
-setStatus("Practice Mode: all locations are fictional. No live business data is required.");
-}
-
-function randomCity(){
-if(busy)return;
-const state=STATES[Math.floor(Math.random()*50)];
-$("stateSelect").value=state[0];
-$("locationInput").value=state[2];
-beginLocation(capitalLocation(state));
-}
-
-function useGPS(){
-if(busy)return;
-if(!navigator.geolocation){
-setStatus("Location services are unavailable. Enter a ZIP code instead.");
-return;
-}
-
-setBusy(true);
-setStatus("Requesting location permission...");
-
-navigator.geolocation.getCurrentPosition(
-async position=>{
-const lat=position.coords.latitude;
-const lon=position.coords.longitude;
-let location={
-lat,lon,
-city:"Selected GPS area",
-state:"",
-label:"Your selected GPS area"
-};
-
-try{
-const url=new URL("https://nominatim.openstreetmap.org/reverse");
-url.searchParams.set("format","jsonv2");
-url.searchParams.set("lat",lat);
-url.searchParams.set("lon",lon);
-url.searchParams.set("zoom","10");
-
-const data=await fetchJSON(url.toString(),{},9000);
-const address=data.address||{};
-
-if(address.country_code&&address.country_code!=="us"){
-setStatus("WizeCity nationwide quests currently support US locations. Choose a US city.");
-setBusy(false);
-return;
-}
-
-const state=findState(address.state);
-const city=address.city||address.town||address.village||address.county||"GPS area";
-
-location={
-lat,lon,city,
-state:state?state[0]:"",
-label:city+(state?", "+state[0]:"")
-};
-}catch(e){
-log("GPS city name unavailable. State achievements require a recognized state.");
-}
-
-await beginLocation(location);
-},
-()=>{
-setBusy(false);
-setStatus("Location permission unavailable. Search by city or ZIP code instead.");
-},
-{
-enableHighAccuracy:false,
-timeout:12000,
-maximumAge:300000
-}
-);
-}
-
-async function rescan(){
-if(busy||!game.location||game.practice)return;
-if(!confirm("Rescanning starts a new quest and resets current moves and clues. Continue?"))return;
-
-setBusy(true);
-try{
-const pois=await discoverBusinesses(game.location,true);
-if(!pois.length){
-setStatus("No new business data found. Your current quest has been retained.");
-return;
-}
-setupQuest(game.location,pois,false);
-setStatus("Business scan completed.");
-}catch(e){
-setStatus("Rescan failed. Your existing quest has been retained.");
-}finally{
-setBusy(false);
-}
-}
-
-function newQuest(){
-if(busy)return;
-if(!game.pois.length){
-$("play").scrollIntoView();
-setStatus("Choose a city or Practice Mode first.");
-return;
-}
-
-if(!game.won&&!confirm("Start a new Golden Key quest in this city?"))return;
-
-setupQuest(game.location,shuffled(game.pois),game.practice);
-setStatus("A new Golden Key has been hidden.");
-}
-
-/* =========================================================
-   DICE AND MOVEMENT
-========================================================= */
-
-function rollDice(){
-if(busy||rolling||!game.pois.length||game.won||game.moves>0)return;
-
-if(game.life<=0){
-notice("Restore Life","Restore your life before rolling the dice.");
-return;
-}
-
-syncProfile();
-rolling=true;
-updateUI();
-
-const faces=["⚀","⚁","⚂","⚃","⚄","⚅"];
-let count=0;
-
-$("diceButton").classList.add("rolling");
-
-const animation=setInterval(()=>{
-$("diceButton").textContent=faces[Math.floor(Math.random()*6)];
-count++;
-
-if(count>=9){
-clearInterval(animation);
-
-const roll=1+Math.floor(Math.random()*6);
-const bonus=game.transport==="car"?2:game.transport==="bike"?1:0;
-
-game.moves=roll+bonus;
-
-$("diceButton").textContent=faces[roll-1];
-$("diceButton").classList.remove("rolling");
-$("diceResult").textContent="Rolled "+roll+(bonus?" + "+bonus+" transport bonus":"");
-
-rolling=false;
-log("Dice rolled. "+game.moves+" virtual moves available.");
-speak("You have "+game.moves+" moves.");
-updateUI();
-}
-},75);
-}
-
-/* =========================================================
-   BUSINESS CARDS AND ENCOUNTERS
-========================================================= */
-
-function renderBusinesses(){
-const list=$("businessList");
-list.replaceChildren();
-
-const filter=$("businessFilter").value.trim().toLowerCase();
-
-const items=game.pois.filter(p=>
-(p.name+" "+p.category).toLowerCase().includes(filter)
-);
-
-if(!items.length){
-list.appendChild(paragraph("No matching locations."));
-return;
-}
-
-items.forEach(poi=>{
-const card=document.createElement("article");
-card.className="business-card"+(poi.searched?" done":"");
-
-const title=document.createElement("h3");
-title.textContent=poi.icon+" "+poi.name;
-
-const info=paragraph(
-poi.category+
-(poi.practice?" • Fictional practice location":" • "+poi.distance.toFixed(1)+" mi from city center")
-);
-
-const button=createButton(
-poi.searched?"✓ View Location":"Explore Location",
-()=>openEncounter(poi.id),
-poi.searched?"":"primary"
-);
-
-card.append(title,info,button);
-list.appendChild(card);
-});
-}
-
-function externalLink(label,url){
-const safe=safeWebsite(url);
-if(!safe)return null;
-
-const a=document.createElement("a");
-a.className="btn";
-a.textContent=label;
-a.href=safe;
-a.target="_blank";
-a.rel="noopener noreferrer";
-return a;
-}
-
-function openEncounter(id){
-if(busy)return;
-
-const poi=game.pois.find(p=>p.id===id);
-if(!poi)return;
-
-const content=document.createElement("div");
-
-content.appendChild(paragraph(poi.icon+" "+poi.category));
-
-if(poi.address)content.appendChild(paragraph(poi.address));
-if(poi.phone&&!poi.practice)content.appendChild(paragraph("Listed phone: "+poi.phone));
-
-content.appendChild(paragraph(
-poi.practice
-?"This is a fictional practice location."
-:"This location is listed in community map data. It is not necessarily a WizeCity sponsor."
-));
-
-if(!poi.practice){
-const links=document.createElement("div");
-links.className="actions";
-
-const website=externalLink("Business Website",poi.website);
-if(website)links.appendChild(website);
-
-const mapLink=externalLink(
-"View Location",
-"https://www.openstreetmap.org/?mlat="+poi.lat+"&mlon="+poi.lon+"#map=17/"+poi.lat+"/"+poi.lon
-);
-
-if(mapLink)links.appendChild(mapLink);
-
-const searchLink=externalLink(
-"Business Information",
-"https://www.google.com/search?q="+encodeURIComponent(poi.name+" "+game.location.label)
-);
-
-if(searchLink)links.appendChild(searchLink);
-content.appendChild(links);
-}
-
-const actions=[];
-
-if(poi.searched){
-content.appendChild(paragraph("You have already searched this location during the current quest."));
-}else if(game.won){
-content.appendChild(paragraph("This quest is complete. Start a new quest to continue."));
-}else{
-actions.push({
-label:"Search for Golden Key — 1 Move",
-style:"primary",
-run:()=>searchLocation(id)
-});
-}
-
-actions.push({
-label:"Center Map Here",
-run:()=>{
-if(map)map.setView([poi.lat,poi.lon],15);
-closeModal();
-}
-});
-
-showModal(poi.name,content,actions);
-}
-
-function searchLocation(id){
-if(busy||game.won)return;
-
-const poi=game.pois.find(p=>p.id===id);
-
-if(!poi||poi.searched)return;
-
-if(game.moves<=0){
-notice("No Moves Available","Roll the dice before searching a location.");
-return;
-}
-
-if(game.life<=0){
-notice("Life Depleted","Restore life to continue your quest.");
-return;
-}
-
-dailyReset();
-
-game.moves--;
-game.life=Math.max(0,game.life-2);
-game.visits++;
-game.daily.visits++;
-game.playerPosition=[poi.lat,poi.lon];
-
-poi.searched=true;
-
-award(25,10);
-
-log("Discovered "+poi.name+" — 25 points earned.");
-
-renderBusinesses();
-renderMap();
-
-if(id===game.keyId){
-winQuest(poi);
-return;
-}
-
-game.clues++;
-
-const clue=generateClue(poi);
-
-questMessage(clue);
-updateUI();
-
-showModal("Location Discovered",
-"You earned 25 points. "+clue,
-[
-{label:"Continue Exploring",run:closeModal,style:"primary"}
-]);
-}
-
-function generateClue(from){
-const key=game.pois.find(p=>p.id===game.keyId);
-
-if(!key)return "Start a new quest to discover a clue.";
-
-const distance=milesBetween(from.lat,from.lon,key.lat,key.lon);
-const direction=compass(from.lat,from.lon,key.lat,key.lon);
-
-if(distance<.03){
-return "The Golden Key is extremely close to this location, near a "+key.category+".";
-}
-
-return "The Golden Key is approximately "+distance.toFixed(2)+
-" miles "+direction+" of this location, near a "+key.category+".";
-}
-
-function requestClue(){
-if(busy||game.won||!game.keyId)return;
-
-if(game.reserve<5){
-notice("Reserve Needed","A clue costs 5 reserve points. Restore your reserve first.");
-return;
-}
-
-game.reserve-=5;
-game.clues++;
-
-const position=game.playerPosition||[
-game.location.lat,
-game.location.lon
-];
-
-const clue=generateClue({
-lat:position[0],
-lon:position[1]
-});
-
-questMessage(clue);
-log("A Golden Key clue was purchased using 5 reserve points.");
-updateUI();
-notice("Golden Key Intelligence",clue);
-}
-
-function winQuest(poi){
-dailyReset();
-
-game.won=true;
-game.moves=0;
-game.keys++;
-game.daily.keys++;
-
-if(game.practice){
-game.practiceKeys++;
-}else{
-game.realKeys++;
-
-const state=game.location.state;
-
-if(findState(state)&&!game.states.includes(state)){
-game.states.push(state);
-}
-
-const city=game.location.label;
-
-if(!game.cities.includes(city)){
-game.cities.push(city);
-}
-}
-
-game.records.unshift({
-city:game.location.label,
-date:new Date().toLocaleDateString(),
-practice:game.practice,
-points:500
-});
-
-game.records=game.records.slice(0,100);
-
-award(500,50);
-
-questMessage("GOLDEN KEY FOUND! Congratulations, "+game.name+"!");
-
-log("Golden Key discovered — 500 bonus points.");
-
-renderBusinesses();
-renderMap();
-updateUI();
-
-showModal(
-"🏆 GOLDEN KEY FOUND!",
-"You discovered the Golden Key at "+poi.name+
-" and earned 500 bonus points! "+
-(game.practice
-?"Practice victories earn points but do not unlock real-state passport badges."
-:"Your American Passport has been updated."),
-[
-{label:"Start Another Quest",run:()=>{closeModal();newQuest();},style:"gold"},
-{label:"View American Passport",run:()=>{closeModal();$("passport").scrollIntoView();}}
-]
-);
-}
-
-/* =========================================================
-   CAREER AND EDUCATION SYSTEM
-========================================================= */
-
-function careerCenter(){
-const content=document.createElement("div");
-
-content.appendChild(paragraph(
-"Current career: "+CAREERS[game.career].name+
-". Career experience: "+game.xp+" XP."
-));
-
-content.appendChild(paragraph(
-"Choose a virtual education path. Complete three training sessions to graduate. Each session costs 20 career XP."
-));
-
-const actions=[];
-
-if(EDUCATION[game.career]){
-actions.push({
-label:"Continue Training ("+game.educationProgress+"/3)",
-run:trainingSession,
-style:"primary"
-});
-}
-
-[
-["policeStudent","🛡️ Police Academy"],
-["lawStudent","⚖️ Law School"],
-["college","🎓 College"],
-["businessStudent","🏢 Business Academy"]
-].forEach(([career,label])=>{
-actions.push({
-label,
-run:()=>enroll(career)
-});
-});
-
-actions.push({
-label:"Return to Civilian Explorer",
-run:()=>{
-if(!confirm("Return to civilian status and reset current education progress?"))return;
-game.career="civilian";
-game.educationProgress=0;
-updateUI();
-closeModal();
-}
-});
-
-showModal("Career & Education Center",content,actions);
-}
-
-function enroll(career){
-if(game.career===career){
-trainingSession();
-return;
-}
-
-if(EDUCATION[game.career]&&game.educationProgress>0){
-if(!confirm("Switching academies resets your current training progress. Continue?"))return;
-}
-
-game.career=career;
-game.educationProgress=0;
-log("Enrolled in "+CAREERS[career].name+".");
-updateUI();
-trainingSession();
-}
-
-function trainingSession(){
-const course=EDUCATION[game.career];
-
-if(!course){
-careerCenter();
-return;
-}
-
-if(game.xp<20){
-notice("Career Experience Needed","Earn at least 20 career XP by exploring locations and completing quests.");
-return;
-}
-
-const originalCareer=game.career;
-
-showModal(
-CAREERS[game.career].name,
-course.question,
-course.answers.map((answer,index)=>({
-label:answer,
-run:()=>{
-if(game.career!==originalCareer||game.xp<20)return;
-
-if(index!==course.correct){
-notice("Training Result","That answer is incorrect. You may try again without losing XP.");
-return;
-}
-
-game.xp-=20;
-game.educationProgress++;
-game.points+=50;
-
-if(game.educationProgress>=3){
-game.career=course.graduate;
-game.educationProgress=0;
-game.points+=200;
-log("Graduated as "+CAREERS[game.career].name+".");
-updateUI();
-notice("🎓 Graduation","Congratulations! You are now a "+CAREERS[game.career].name+". You earned a 200-point graduation bonus.");
-}else{
-log("Career training session completed.");
-updateUI();
-showModal("Training Completed","You earned 50 points. Training progress: "+game.educationProgress+"/3.",[
-{label:"Continue Training",run:trainingSession,style:"primary"}
-]);
-}
-}
-}))
-);
-}
-
-/* =========================================================
-   FICTIONAL WORLD ACTIONS
-========================================================= */
-
-function restoreLife(){
-if(game.life===100){
-notice("Life System","Your life is already full.");
-return;
-}
-
-if(game.reserve>=10){
-game.reserve-=10;
-game.life=Math.min(100,game.life+50);
-log("Life restored using 10 reserve points.");
-}else{
-game.life=Math.max(game.life,50);
-log("Emergency virtual recovery restored life to at least 50.");
-}
-
-updateUI();
-notice("Life Restored","Your virtual life is now "+game.life+"/100.");
-}
-
-function restoreReserve(){
-if(game.reserve===100){
-notice("Reserve System","Your reserve is already full.");
-return;
-}
-
-if(game.points>=50){
-game.points-=50;
-game.reserve=Math.min(100,game.reserve+30);
-log("Exchanged 50 quest points for 30 reserve points.");
-}else{
-game.reserve=Math.max(game.reserve,15);
-log("Basic reserve assistance provided.");
-}
-
-updateUI();
-notice("Reserve Restored","Your reserve is now "+game.reserve+"/100.");
-}
-
-function simulatedPolice(){
-if(game.protectionUntil>Date.now()){
-notice("Protection Active","Your fictional protection is already active.");
-return;
-}
-
-const cost=game.career==="police"?0:10;
-
-if(game.reserve<cost){
-notice("Reserve Needed","Virtual protection requires "+cost+" reserve points.");
-return;
-}
-
-game.reserve-=cost;
-game.protectionUntil=Date.now()+180000;
-log("Fictional police protection activated.");
-updateUI();
-
-notice("🛡️ Simulated Police",
-"Virtual protection is active for three minutes. No real police department has been contacted.");
-}
-
-function simulatedLawyer(){
-if(game.career==="lawyer"){
-game.reserve=Math.min(100,game.reserve+10);
-log("Virtual attorney assistance activated.");
-}else{
-if(game.reserve<10){
-notice("Reserve Needed","Virtual legal assistance requires 10 reserve points.");
-return;
-}
-game.reserve-=10;
-}
-
-game.life=Math.min(100,game.life+15);
-game.protectionUntil=Math.max(game.protectionUntil,Date.now()+120000);
-updateUI();
-
-notice("⚖️ Simulated Lawyer",
-"Your fictional legal assistance restored life and activated temporary protection. This is gameplay, not legal advice.");
-}
-
-function safeHouse(){
-if(game.safeUntil>Date.now()){
-notice("Safe House Active","You are already using a virtual safe house.");
-return;
-}
-
-if(game.reserve<5){
-notice("Reserve Needed","A virtual safe house requires 5 reserve points.");
-return;
-}
-
-game.reserve-=5;
-game.safeUntil=Date.now()+120000;
-log("Entered a fictional safe house.");
-updateUI();
-
-notice("Virtual Safe House",
-"You have temporary protection from negative fictional encounters for two minutes.");
-}
-
-function mysteryEncounter(){
-if(!game.pois.length||game.won||busy){
-notice("Quest Required","Start an active quest before entering a mystery encounter.");
-return;
-}
-
-if(game.moves<1){
-notice("Move Required","Roll the dice first. A mystery encounter costs one move.");
-return;
-}
-
-if(game.life<=0){
-notice("Restore Life","Restore life before entering an encounter.");
-return;
-}
-
-game.moves--;
-
-const event=Math.floor(Math.random()*5);
-
-if(event===0){
-award(75,10);
-notice("🎁 Mystery Reward","You discovered a virtual bonus worth 75 points.");
-}else if(event===1){
-game.reserve=Math.min(100,game.reserve+15);
-notice("⚡ Energy Cache","You found 15 virtual reserve points.");
-}else if(event===2){
-game.reports++;
-award(30,5);
-notice("🛡️ Fictional Civic Mission",
-"You completed a simulated public safety report and earned 30 points. No real incident or business is involved.");
-}else if(event===3){
-if(game.protectionUntil>Date.now()||game.safeUntil>Date.now()){
-notice("Protected","Your virtual protection prevented an energy penalty.");
-}else{
-game.life=Math.max(0,game.life-15);
-notice("Virtual Obstacle","A fictional obstacle cost 15 life points.");
-}
-}else{
-award(40,10);
-notice("🧠 Knowledge Bonus","You earned 40 points and 10 career XP.");
-}
-
-log("Mystery encounter completed.");
-updateUI();
-}
-
-/* =========================================================
-   DAILY CHALLENGES
-========================================================= */
-
-function dailyBonus(){
-dailyReset();
-
-if(game.daily.bonus){
-notice("Daily Bonus","You have already collected today's bonus. Return tomorrow.");
-return;
-}
-
-game.daily.bonus=true;
-game.reserve=Math.min(100,game.reserve+20);
-award(100,10);
-log("Daily bonus collected.");
-notice("🎁 Daily Bonus","You earned 100 points, 20 reserve points and 10 career XP.");
-}
-
-function missionDefinitions(){
-return [
-{
-id:"explorer",
-title:"City Explorer",
-icon:"🌆",
-description:"Search five virtual locations today.",
-progress:game.daily.visits,
-target:5,
-reward:150
-},
-{
-id:"gold",
-title:"Golden Key Hunter",
-icon:"🔑",
-description:"Discover one Golden Key today.",
-progress:game.daily.keys,
-target:1,
-reward:250
-},
-{
-id:"trivia",
-title:"Business Intelligence",
-icon:"🧠",
-description:"Complete today's sample advertising trivia.",
-progress:game.daily.trivia,
-target:1,
-reward:100
-}
-];
-}
-
-function renderMissions(){
-dailyReset();
-const list=$("missionList");
-list.replaceChildren();
-
-missionDefinitions().forEach(mission=>{
-const card=document.createElement("article");
-card.className="mission";
-
-const heading=document.createElement("h3");
-heading.textContent=mission.icon+" "+mission.title;
-
-const reward=document.createElement("strong");
-reward.textContent=mission.reward+" Bonus Points";
-
-const progress=paragraph(
-Math.min(mission.progress,mission.target)+"/"+mission.target+" completed"
-);
-
-const bar=document.createElement("progress");
-bar.max=mission.target;
-bar.value=Math.min(mission.progress,mission.target);
-bar.style.width="100%";
-bar.setAttribute("aria-label",mission.title+" progress");
-
-const claimed=game.daily.claimed.includes(mission.id);
-
-const button=createButton(
-claimed?"✓ Reward Collected":"Claim Reward",
-()=>claimMission(mission.id),
-"gold full"
-);
-
-button.disabled=claimed||mission.progress<mission.target;
-
-card.append(
-heading,
-paragraph(mission.description),
-reward,
-progress,
-bar,
-button
-);
-
-list.appendChild(card);
-});
-}
-
-function claimMission(id){
-dailyReset();
-const mission=missionDefinitions().find(m=>m.id===id);
-
-if(!mission||mission.progress<mission.target||game.daily.claimed.includes(id))return;
-
-game.daily.claimed.push(id);
-award(mission.reward,15);
-log("Daily mission completed: "+mission.title+".");
-notice("Mission Completed","You earned "+mission.reward+" bonus points.");
-}
-
-function sponsoredMission(){
-dailyReset();
-
-if(game.daily.sponsor){
-notice("Sample Mission Completed","You have already completed today's advertising demonstration.");
-return;
-}
-
-showModal(
-"Restaurant Discovery — Sample Campaign",
-"Which of these is a helpful way to learn about a restaurant before ordering?",
-[
-{
-label:"Review its menu and confirm current prices",
-style:"primary",
-run:()=>{
-dailyReset();
-if(game.daily.sponsor)return;
-game.daily.sponsor=true;
-game.daily.trivia++;
-award(100,10);
-log("Sample advertising mission completed.");
-notice("🎉 Challenge Complete","You earned 100 virtual points. No purchase, advertiser click or restaurant visit was required.");
-}
-},
-{
-label:"Assume all prices are identical",
-run:()=>notice("Try Again","Menus and prices may differ. Review the available information.")
-},
-{
-label:"Ignore food allergies and ingredients",
-run:()=>notice("Try Again","Food ingredients and allergies are important considerations.")
-}
-]
-);
-}
-
-/* =========================================================
-   PASSPORT AND ACHIEVEMENTS
-========================================================= */
-
-function renderPassport(){
-const grid=$("passportGrid");
-grid.replaceChildren();
-
-const count=game.states.filter(s=>s!=="DC").length;
-
-$("passportProgress").style.width=(count/50*100)+"%";
-$("passportSummary").textContent=count+" of 50 states completed."+
-(game.states.includes("DC")?" Washington, DC bonus badge earned.":"");
-
-STATES.forEach(state=>{
-const earned=game.states.includes(state[0]);
-const badge=document.createElement("div");
-badge.className="state-badge"+(earned?" earned":"");
-
-const code=document.createElement("strong");
-code.textContent=(earned?"✓ ":"")+state[0];
-
-const name=document.createElement("span");
-name.textContent=state[1];
-
-badge.append(code,name);
-grid.appendChild(badge);
-});
-
-$("cityHistory").textContent=game.cities.length
-?game.cities.join(" • ")
-:"No completed cities yet.";
-}
-
-function renderAchievements(){
-const achievements=[
-["🧭","First Discovery",game.visits>=1,"Search your first location."],
-["🔑","Golden Explorer",game.keys>=1,"Find your first Golden Key."],
-["🏙️","City Specialist",game.visits>=50,"Discover 50 locations."],
-["⭐","Point Collector",game.points>=1000,"Hold at least 1,000 points."],
-["🎓","Career Graduate",["police","lawyer","graduate","entrepreneur"].includes(game.career),"Graduate from a virtual academy."],
-["🇺🇸","American Traveler",game.states.filter(s=>s!=="DC").length>=5,"Complete quests in five states."],
-["🏆","Golden Master",game.keys>=10,"Discover ten Golden Keys."],
-["🌎","National Legend",game.states.filter(s=>s!=="DC").length===50,"Complete all 50 states."],
-["🎮","Practice Champion",game.practiceKeys>=5,"Complete five practice quests."]
-];
-
-const list=$("achievementList");
-list.replaceChildren();
-
-achievements.forEach(([icon,title,earned,description])=>{
-const card=document.createElement("article");
-card.className="mission";
-
-const heading=document.createElement("h3");
-heading.textContent=icon+" "+title;
-
-const status=document.createElement("strong");
-status.textContent=earned?"✓ Unlocked":"🔒 Locked";
-status.style.color=earned?"var(--green)":"var(--muted)";
-
-card.append(heading,paragraph(description),status);
-list.appendChild(card);
-});
-}
-
-function personalRecords(){
-const box=document.createElement("div");
-
-[
-"Player: "+game.name,
-"Current points: "+game.points.toLocaleString(),
-"Player level: "+playerLevel(),
-"Golden Keys: "+game.keys,
-"Real-location quests completed: "+game.realKeys,
-"Practice quests completed: "+game.practiceKeys,
-"Virtual discoveries: "+game.visits,
-"States completed: "+game.states.filter(s=>s!=="DC").length,
-"Career: "+CAREERS[game.career].name
-].forEach(t=>box.appendChild(paragraph(t)));
-
-const heading=document.createElement("h3");
-heading.textContent="Recent Quest Victories";
-box.appendChild(heading);
-
-if(!game.records.length){
-box.appendChild(paragraph("No completed quests yet."));
-}else{
-game.records.slice(0,10).forEach(record=>{
-box.appendChild(paragraph(
-record.date+" — "+record.city+" — "+record.points+" bonus points"
-));
-});
-}
-
-box.appendChild(paragraph("These are personal records saved on this device, not a verified national leaderboard."));
-
-showModal("🏆 Personal Records",box);
-}
-
-/* =========================================================
-   BUSINESS ADVERTISING PROPOSALS
-========================================================= */
-
-function generateProposal(event){
-event.preventDefault();
-
-const proposal=[
-"WIZECITY.COM",
-"INTERACTIVE ADVERTISING CAMPAIGN PROPOSAL",
-"",
-"Business: "+$("businessName").value.trim(),
-"Location: "+$("businessCity").value.trim(),
-"Website: "+$("businessWebsite").value.trim(),
-"Campaign: "+$("businessType").value,
-"",
-"Description:",
-$("businessMessage").value.trim(),
-"",
-"Created: "+new Date().toLocaleDateString(),
-"",
-"This is a locally generated proposal.",
-"It is not an advertising contract or confirmed submission.",
-"No payment has been collected."
-].join("\n");
-
-const content=document.createElement("div");
-content.appendChild(paragraph(
-"Your proposal is ready. Save it for your records. No information has been transmitted to WizeCity."
-));
-
-const preview=document.createElement("textarea");
-preview.value=proposal;
-preview.readOnly=true;
-preview.style.minHeight="220px";
-preview.setAttribute("aria-label","Campaign proposal");
-content.appendChild(preview);
-
-showModal("Business Campaign Proposal",content,[
-{
-label:"Save Proposal as Text File",
-style:"primary",
-run:()=>{
-const blob=new Blob([proposal],{type:"text/plain;charset=utf-8"});
-const url=URL.createObjectURL(blob);
-const link=document.createElement("a");
-link.href=url;
-link.download="WizeCity-Campaign-Proposal.txt";
-document.body.appendChild(link);
-link.click();
-link.remove();
-setTimeout(()=>URL.revokeObjectURL(url),1000);
-}
-},
-{
-label:"Copy Proposal",
-run:async()=>{
-try{
-await navigator.clipboard.writeText(proposal);
-notice("Proposal Copied","Your proposal has been copied.");
-}catch(e){
-preview.focus();
-preview.select();
-}
-}
-}
-]);
-}
-
-/* =========================================================
-   LOCAL STORAGE AND ACCESSIBILITY
-========================================================= */
-
-function resetGame(){
-if(!confirm("Permanently delete all WizeCity progress saved on this browser?"))return;
-
-try{
-localStorage.removeItem(STORAGE_KEY);
-}catch(e){}
-
-game=freshGame();
-location.reload();
-}
-
-function saveProgress(){
-syncProfile();
-
-if(saveGame()){
-notice("💾 Progress Saved","Your WizeCity progress has been saved on this browser.");
-}else{
-notice("Storage Unavailable","Your browser is preventing local storage. The game can continue, but progress may not survive a reload.");
-}
-}
-
-/* =========================================================
-   INITIALIZATION AND BUTTON CONNECTIONS
-========================================================= */
-
-restoreSavedGame();
-dailyReset();
-
-STATES.forEach(state=>{
-const option=document.createElement("option");
-option.value=state[0];
-option.textContent=state[1];
-$("stateSelect").appendChild(option);
-});
-
-$("playerName").value=game.name;
-$("transport").value=game.transport;
-$("avatar").value=game.avatar;
-
-if(game.location){
-$("stateSelect").value=game.location.state||"";
-$("locationInput").value=game.location.zip||game.location.city||"";
-}
-
-$("year").textContent=new Date().getFullYear();
-
-applyPreferences();
-initializeMap();
-
-$("locationForm").addEventListener("submit",initializeQuest);
-$("gpsButton").addEventListener("click",useGPS);
-$("practiceButton").addEventListener("click",()=>startPractice());
-$("randomButton").addEventListener("click",randomCity);
-$("diceButton").addEventListener("click",rollDice);
-$("clueButton").addEventListener("click",requestClue);
-$("nextQuestButton").addEventListener("click",newQuest);
-$("centerButton").addEventListener("click",centerMap);
-$("rescanButton").addEventListener("click",rescan);
-$("businessFilter").addEventListener("input",renderBusinesses);
-
-$("heroHelp").addEventListener("click",howToPlay);
-$("helpButton").addEventListener("click",howToPlay);
-
-$("careerButton").addEventListener("click",careerCenter);
-$("featureCareer").addEventListener("click",careerCenter);
-$("featureQuest").addEventListener("click",()=>{
-$("play").scrollIntoView();
-if(game.pois.length)newQuest();
-});
-
-$("restoreButton").addEventListener("click",restoreLife);
-$("reserveButton").addEventListener("click",restoreReserve);
-$("dailyButton").addEventListener("click",dailyBonus);
-$("policeButton").addEventListener("click",simulatedPolice);
-$("lawyerButton").addEventListener("click",simulatedLawyer);
-$("hideButton").addEventListener("click",safeHouse);
-$("eventButton").addEventListener("click",mysteryEncounter);
-$("leaderButton").addEventListener("click",personalRecords);
-$("saveButton").addEventListener("click",saveProgress);
-$("sponsorMission").addEventListener("click",sponsoredMission);
-$("advertiserForm").addEventListener("submit",generateProposal);
-$("resetButton").addEventListener("click",resetGame);
-$("closeModal").addEventListener("click",closeModal);
-
-$("playerName").addEventListener("change",()=>{
-syncProfile();
-saveGame();
-});
-
-$("transport").addEventListener("change",()=>{
-syncProfile();
-saveGame();
-});
-
-$("avatar").addEventListener("change",()=>{
-syncProfile();
-saveGame();
-});
-
-$("textButton").addEventListener("click",()=>{
-game.largeText=!game.largeText;
-applyPreferences();
-saveGame();
-if(map)map.invalidateSize();
-});
-
-$("contrastButton").addEventListener("click",()=>{
-game.contrast=!game.contrast;
-applyPreferences();
-saveGame();
-});
-
-$("soundButton").addEventListener("click",()=>{
-game.sound=!game.sound;
-applyPreferences();
-saveGame();
-
-if(game.sound){
-speak("Welcome to WizeCity.");
-}else if("speechSynthesis" in window){
-speechSynthesis.cancel();
-}
-});
-
-if(game.location&&game.pois.length){
-$("mapTitle").textContent=game.location.label.toUpperCase()+
-(game.practice?" — PRACTICE MODE":" — GOLDEN KEY QUEST");
-
-renderBusinesses();
-renderMap(true);
-
-setStatus("Welcome back, "+game.name+". Your saved quest has been restored.");
-
-questMessage(game.won
-?"Your previous quest is complete. Start another Golden Key quest."
-:"Your quest is ready. Continue exploring.");
-}else{
-log("Welcome to WizeCity Nationwide Edition.");
-}
-
-renderLog();
-updateUI();
-
-if(!storageAvailable){
-setStatus("Browser storage is unavailable. You can play, but progress may not be saved.");
-}
-
-setInterval(()=>{
-if(game.pois.length&&!game.won&&!busy&&!document.hidden){
-game.seconds++;
-$("playTime").textContent=timeString(game.seconds);
-}
-
-$("protection").textContent=game.protectionUntil>Date.now()?"Active":"Inactive";
-
-if(game.daily.date!==localDate()){
-dailyReset();
-updateUI();
-}
-
-if(game.seconds%15===0&&!document.hidden){
-saveGame();
-}
-},1000);
-
-window.addEventListener("pagehide",saveGame);
-
-document.addEventListener("visibilitychange",()=>{
-if(document.hidden)saveGame();
-});
-
-</script>
-</body>
+  html{
+  scroll-behavior:auto
+}
+
+}
+:root{--navy:#0a192f;--gold:#b38e46;--cream:#fbfaf7;--ink:#202938;--line:#dedbd3} .section{margin:2rem 0} .section h2{font-family:Georgia,serif;border-bottom:2px solid #b38e46;margin-bottom:1rem} .card{min-width:0} .card img{width:100%;height:150px;object-fit:cover} .card a{overflow-wrap:anywhere} .card button,.section button,.player button{padding:8px 12px;background:#0a192f;color:white;border:1px solid #b38e46;cursor:pointer} .section input,.section select,.section textarea{padding:8px;border:1px solid #aaa;max-width:100%} .section label{display:block;margin:8px 0} .player audio{display:block;max-width:100%} body{padding-bottom:130px} .player{z-index:1000} .section iframe{width:100%;height:340px;border:0} body.big{font-size:20px} body.contrast{filter:contrast(1.3)} @media(max-width:600px){.player{position:static}body{padding-bottom:0}}
+  </style>
+ </head>
+ <body>
+  <!-- Hidden HTML5 Audio Player for Demo Live Audio Stream -->
+  <!-- Top Utility Bar -->
+  <div class="top-utility-bar">
+   <div>
+    BEVERLY HILLS, CA • DIGITAL BROADCAST &amp; MEDIA DESK
+   </div>
+   <div class="top-utility-right">
+    <span>
+     ONLINE MEDIA • 90210
+    </span>
+    <a href="mailto:All4aim@hotmail.com">
+     STUDIO CONTACT
+    </a>
+   </div>
+  </div>
+  <!-- Header Logo & Radio Controls Area -->
+  <header class="main-header">
+   <div class="header-content">
+    <a class="brand" href="#">
+     <span class="brand-title">
+      BeverlyHills
+      <span>
+       FM
+      </span>
+      .com
+     </span>
+     <span class="brand-sub">
+      THE PULSE OF BEVERLY HILLS
+     </span>
+    </a>
+    <!-- Embedded Audio Player Widget -->
+    <div class="header-player">
+     <a href="#audio">
+      Online listening desk
+     </a>
+     <button id="larger">
+      A+ Text
+     </button>
+     <button id="contrast">
+      Contrast
+     </button>
+    </div>
+   </div>
+  </header>
+  <!-- Navigation Bar -->
+  <nav class="main-nav">
+   <div class="nav-container">
+    <a class="nav-link active" href="#">
+     HOME
+    </a>
+    <span class="nav-divider">
+     |
+    </span>
+    <a class="nav-link" href="#audio">
+     PODCASTS / AUDIO
+    </a>
+    <span class="nav-divider">
+     |
+    </span>
+    <a class="nav-link" href="#news">
+     NEWS
+    </a>
+    <span class="nav-divider">
+     |
+    </span>
+    <a class="nav-link" href="#dining">
+     DINING &amp; NIGHTLIFE
+    </a>
+    <span class="nav-divider">
+     |
+    </span>
+    <a class="nav-link" href="#realestate">
+     REAL ESTATE
+    </a>
+    <span class="nav-divider">
+     |
+    </span>
+    <a class="nav-link" href="#rodeo">
+     RODEO DRIVE FASHION
+    </a>
+    <span class="nav-divider">
+     |
+    </span>
+    <a class="nav-link" href="#doctors">
+     AESTHETICS &amp; DOCTORS
+    </a>
+    <span class="nav-divider">
+     |
+    </span>
+    <a class="nav-link" href="#events">
+     EVENTS &amp; GALAS
+    </a>
+   </div>
+  </nav>
+  <!-- Live News & Audio Ticker -->
+  <div class="ticker-wrap">
+   <div class="ticker-head">
+    BeverlyHillsFM Wire
+   </div>
+   <div class="ticker" style="animation:none;white-space:normal">
+    <div class="ticker-item">
+     Local information •
+     <a href="#news">
+      News sources
+     </a>
+     •
+     <a href="#events">
+      Community calendars
+     </a>
+     •
+     <a href="#live">
+      Weather
+     </a>
+    </div>
+   </div>
+  </div>
+  <div class="page-container">
+   <div class="layout-grid">
+    <!-- Main Content Area -->
+    <main>
+     <!-- Hero Banner -->
+     <section class="hero-banner">
+      <div class="hero-content">
+       <span class="hero-tag">
+        Independent Digital Media
+       </span>
+       <h1 class="hero-title">
+        THE PULSE OF BEVERLY HILLS
+       </h1>
+       <p class="hero-subtitle">
+        The Sound. The Lifestyle. The City. — Independent online media
+       </p>
+       <p style="font-size:.75rem">
+        Illustrative photography
+       </p>
+      </div>
+     </section>
+     <section class="section" id="live">
+      <h2>
+       Beverly Hills LIVE
+      </h2>
+      <div class="grid">
+       <div class="card">
+        <h3>
+         Pacific time
+        </h3>
+        <strong id="clock" style="font-size:24px">
+        </strong>
+        <div id="date">
+        </div>
+       </div>
+       <div class="card">
+        <h3>
+         Local weather
+        </h3>
+        <div aria-live="polite" id="weather">
+         Select refresh for current conditions.
+        </div>
+        <button id="refreshWeather">
+         Refresh weather
+        </button>
+        <p class="small">
+         Source: Open-Meteo.
+         <a href="https://forecast.weather.gov/">
+          National Weather Service
+         </a>
+        </p>
+       </div>
+       <div class="card">
+        <h3>
+         Traffic &amp; parking
+        </h3>
+        <a href="https://quickmap.dot.ca.gov/" rel="noopener" target="_blank">
+         Caltrans QuickMap
+        </a>
+        <br/>
+        <a href="https://www.google.com/maps/@34.0736,-118.4004,13z/data=!5m1!1e1" rel="noopener" target="_blank">
+         Traffic map
+        </a>
+        <br/>
+        <a href="https://www.beverlyhills.org/">
+         City parking information
+        </a>
+       </div>
+       <div class="card">
+        <h3>
+         Community updates
+        </h3>
+        <a href="https://www.beverlyhills.org/">
+         City announcements
+        </a>
+        <br/>
+        <a href="https://lovebeverlyhills.com/">
+         Visitor events
+        </a>
+        <br/>
+        <a href="https://www.ready.gov/">
+         Emergency preparedness
+        </a>
+       </div>
+      </div>
+      <div class="grid" id="forecast" style="margin-top:12px">
+      </div>
+     </section>
+     <section class="section" id="daily">
+      <h2>
+       The Daily 90210
+      </h2>
+      <p id="dailyDate">
+      </p>
+      <div class="grid" id="dailyCards">
+      </div>
+      <div class="grid" style="margin-top:16px">
+       <div class="card">
+        <h3>
+         Daily trivia
+        </h3>
+        <p id="question">
+        </p>
+        <div class="row" id="answers">
+        </div>
+        <p aria-live="polite" id="answerResult">
+        </p>
+       </div>
+       <div class="card">
+        <h3>
+         Daily personal poll
+        </h3>
+        <p>
+         What would you most enjoy exploring?
+        </p>
+        <select id="poll">
+         <option>
+          Dining
+         </option>
+         <option>
+          Fashion
+         </option>
+         <option>
+          Architecture
+         </option>
+         <option>
+          Music
+         </option>
+         <option>
+          Culture
+         </option>
+        </select>
+        <button id="vote">
+         Save choice
+        </button>
+        <p aria-live="polite" id="voteResult">
+        </p>
+        <small>
+         Private choice on this device; not a public survey.
+        </small>
+       </div>
+      </div>
+     </section>
+     <!-- On-Demand Audio & Podcast Section -->
+     <section id="podcasts">
+      <div class="section-title-wrap">
+       <h2 class="section-title">
+        BEVERLY HILLS FM PODCASTS &amp; AUDIO FEEDS
+       </h2>
+      </div>
+      <div class="podcast-row">
+       <div class="podcast-card">
+        <div class="podcast-thumb" style="background-image: url('https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&amp;fit=crop&amp;w=300&amp;q=80');">
+        </div>
+        <div class="podcast-info">
+         <div class="podcast-meta">
+          PROPOSED PROGRAM
+         </div>
+         <h4>
+          The Beverly Hills Beauty Report
+         </h4>
+         <p class="podcast-desc">
+          Proposed interview series; no episodes published.
+         </p>
+         <a class="btn-listen-sm" href="#contact">
+          Suggest a guest
+         </a>
+        </div>
+       </div>
+       <div class="podcast-card">
+        <div class="podcast-thumb" style="background-image: url('https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&amp;fit=crop&amp;w=300&amp;q=80');">
+        </div>
+        <div class="podcast-info">
+         <div class="podcast-meta">
+          PROPOSED PROGRAM
+         </div>
+         <h4>
+          The Beverly Hills Real Estate Report
+         </h4>
+         <p class="podcast-desc">
+          Proposed interview series; no episodes published.
+         </p>
+         <a class="btn-listen-sm" href="#contact">
+          Suggest a guest
+         </a>
+        </div>
+       </div>
+      </div>
+     </section>
+     <!-- Featured News Stories Section -->
+     <section id="editorial">
+      <div class="section-title-wrap">
+       <h2 class="section-title">
+        BEVERLY HILLS EDITORIAL GUIDES
+       </h2>
+      </div>
+      <div class="story-grid">
+       <!-- Story 1 -->
+       <article class="story-card">
+        <div class="story-img" style="background-image: url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&amp;fit=crop&amp;w=600&amp;q=80');">
+        </div>
+        <div class="story-body">
+         <a class="story-headline" href="https://www.beverlyhills.org/">
+          Community &amp; civic information
+         </a>
+         <p class="story-excerpt">
+          Official city announcements and community resources.
+         </p>
+         <a class="btn-read" href="https://www.beverlyhills.org/">
+          Explore source →
+         </a>
+        </div>
+       </article>
+       <!-- Story 2 -->
+       <article class="story-card">
+        <div class="story-img" style="background-image: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&amp;fit=crop&amp;w=600&amp;q=80');">
+        </div>
+        <div class="story-body">
+         <a class="story-headline" href="https://guide.michelin.com/">
+          Dining discovery
+         </a>
+         <p class="story-excerpt">
+          Explore restaurant guides and confirm details directly.
+         </p>
+         <a class="btn-read" href="https://guide.michelin.com/">
+          Explore source →
+         </a>
+        </div>
+       </article>
+       <!-- Story 3 -->
+       <article class="story-card">
+        <div class="story-img" style="background-image: url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&amp;fit=crop&amp;w=600&amp;q=80');">
+        </div>
+        <div class="story-body">
+         <a class="story-headline" href="https://www.realtor.com/">
+          Architecture &amp; real estate
+         </a>
+         <p class="story-excerpt">
+          Explore local property resources; no current listings are claimed.
+         </p>
+         <a class="btn-read" href="https://www.realtor.com/">
+          Explore source →
+         </a>
+        </div>
+       </article>
+      </div>
+     </section>
+     <!-- VIP Dining & Hotspots Section -->
+     <section id="dining">
+      <div class="section-title-wrap">
+       <h2 class="section-title">
+        VIP DINING &amp; NIGHTLIFE
+       </h2>
+      </div>
+      <div class="story-grid">
+       <article class="story-card">
+        <div class="story-img" style="background-image: url('https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&amp;fit=crop&amp;w=600&amp;q=80');">
+        </div>
+        <div class="story-body">
+         <h3 class="story-headline">
+          Dining guide
+         </h3>
+         <p class="story-excerpt">
+          Explore local restaurants and menus.
+         </p>
+         <a class="btn-read" href="https://lovebeverlyhills.com/">
+          Explore source →
+         </a>
+        </div>
+       </article>
+       <article class="story-card">
+        <div class="story-img" style="background-image: url('https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&amp;fit=crop&amp;w=600&amp;q=80');">
+        </div>
+        <div class="story-body">
+         <h3 class="story-headline">
+          Evening destinations
+         </h3>
+         <p class="story-excerpt">
+          Explore local visitor resources.
+         </p>
+         <a class="btn-read" href="https://lovebeverlyhills.com/">
+          Explore source →
+         </a>
+        </div>
+       </article>
+       <article class="story-card">
+        <div class="story-img" style="background-image: url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&amp;fit=crop&amp;w=600&amp;q=80');">
+        </div>
+        <div class="story-body">
+         <h3 class="story-headline">
+          Wellness resources
+         </h3>
+         <p class="story-excerpt">
+          Explore provider credentials independently.
+         </p>
+         <a class="btn-read" href="https://www.mbc.ca.gov/">
+          Explore source →
+         </a>
+        </div>
+       </article>
+      </div>
+     </section>
+     <!-- Rodeo Drive Retail Directory Section -->
+     <section id="rodeo">
+      <div class="section-title-wrap">
+       <h2 class="section-title">
+        RODEO DRIVE RETAIL &amp; SHOPPING DIRECTORY
+       </h2>
+      </div>
+      <div class="rodeo-box">
+       <div class="rodeo-grid">
+        <div>
+         <h3 class="rodeo-cat-title">
+          Haute Couture &amp; Fashion
+         </h3>
+         <ul class="rodeo-list">
+          <li>
+           <a href="https://www.chanel.com" rel="noopener" target="_blank">
+            Chanel Beverly Hills
+           </a>
+           <span class="rodeo-address">
+            Confirm location and contact details on official site.
+           </span>
+          </li>
+          <li>
+           <a href="https://www.gucci.com" rel="noopener" target="_blank">
+            Gucci Rodeo Drive
+           </a>
+           <span class="rodeo-address">
+            Confirm location and contact details on official site.
+           </span>
+          </li>
+          <li>
+           <a href="https://www.louisvuitton.com" rel="noopener" target="_blank">
+            Louis Vuitton Flagship
+           </a>
+           <span class="rodeo-address">
+            Confirm location and contact details on official site.
+           </span>
+          </li>
+         </ul>
+        </div>
+        <div>
+         <h3 class="rodeo-cat-title">
+          Fine Jewelry &amp; Timepieces
+         </h3>
+         <ul class="rodeo-list">
+          <li>
+           <a href="https://www.cartier.com" rel="noopener" target="_blank">
+            Cartier Beverly Hills
+           </a>
+           <span class="rodeo-address">
+            Confirm location and contact details on official site.
+           </span>
+          </li>
+          <li>
+           <a href="https://www.vancleefarpels.com" rel="noopener" target="_blank">
+            Van Cleef &amp; Arpels
+           </a>
+           <span class="rodeo-address">
+            Confirm location and contact details on official site.
+           </span>
+          </li>
+          <li>
+           <a href="https://www.tiffany.com" rel="noopener" target="_blank">
+            Tiffany &amp; Co.
+           </a>
+           <span class="rodeo-address">
+            Confirm location and contact details on official site.
+           </span>
+          </li>
+         </ul>
+        </div>
+        <div>
+         <h3 class="rodeo-cat-title">
+          Shopping Enclaves
+         </h3>
+         <ul class="rodeo-list">
+          <li>
+           <a href="https://www.2rodeo.com" rel="noopener" target="_blank">
+            Two Rodeo Drive
+           </a>
+           <span class="rodeo-address">
+            Confirm location and contact details on official site.
+           </span>
+          </li>
+          <li>
+           <a href="https://www.saksfifthavenue.com" rel="noopener" target="_blank">
+            Saks Fifth Avenue
+           </a>
+           <span class="rodeo-address">
+            Confirm location and contact details on official site.
+           </span>
+          </li>
+          <li>
+           <a href="https://www.rodeodrive-bh.com" rel="noopener" target="_blank">
+            Rodeo Drive Committee
+           </a>
+           <span class="rodeo-address">
+            Confirm location and contact details on official site.
+           </span>
+          </li>
+         </ul>
+        </div>
+       </div>
+      </div>
+     </section>
+     <!-- Doctor Roster & Aesthetic Spotlight Section -->
+     <section id="doctors">
+      <div class="section-title-wrap">
+       <h2 class="section-title">
+        PHYSICIAN RESEARCH &amp; AESTHETICS
+       </h2>
+      </div>
+      <div class="doctor-card">
+       <div class="doctor-info">
+        <h4>
+         Facial Plastic Surgery &amp; Deep Plane Restoration
+        </h4>
+        <div class="doctor-spec">
+         Independent research resource
+        </div>
+        <p class="doctor-desc">
+         Educational category. Verify physician credentials and discuss treatment options with a qualified clinician.
+        </p>
+        <a class="btn-gold-sm" href="https://www.mbc.ca.gov/">
+         Verify physician license
+        </a>
+       </div>
+      </div>
+      <div class="doctor-card">
+       <div class="doctor-info">
+        <h4>
+         Aesthetic Dermatology &amp; Cellular Collagen Renewal
+        </h4>
+        <div class="doctor-spec">
+         Independent research resource
+        </div>
+        <p class="doctor-desc">
+         Educational category. Verify physician credentials and discuss treatment options with a qualified clinician.
+        </p>
+        <a class="btn-gold-sm" href="https://www.mbc.ca.gov/">
+         Verify physician license
+        </a>
+       </div>
+      </div>
+     </section>
+     <!-- Contact & Media Inquiry Banner -->
+     <!-- Legal & Broadcast Disclaimer -->
+     <section class="legal-disclaimer">
+      <h5>
+       Full Legal, Medical &amp; Broadcast Disclaimer
+      </h5>
+      <p>
+       The content, audio broadcasts, podcasts, news summaries, directories, and medical spotlights on BeverlyHillsFM.com are provided strictly for general informational, educational, and entertainment purposes.
+       <strong>
+        BeverlyHillsFM.com is an independent digital broadcast publication and media platform and is not a healthcare provider or licensed medical agency.
+       </strong>
+       Nothing on this platform constitutes medical advice or endorsement. Always consult a board-certified physician for medical guidance.
+      </p>
+     </section>
+     <section class="section" id="news">
+      <h2>
+       News &amp; entertainment desk
+      </h2>
+      <p>
+       Read current coverage directly from independent publishers. This site does not reproduce their articles or claim exclusive reporting.
+      </p>
+      <div class="grid" id="newsGrid">
+      </div>
+      <h3>
+       Listen to your local briefing
+      </h3>
+      <p id="briefing">
+       Beverly Hills community information, weather and today's discovery.
+      </p>
+      <button id="speak">
+       Read briefing aloud
+      </button>
+      <button id="stopSpeech">
+       Stop reading
+      </button>
+      <p class="small">
+       Uses your browser's synthetic voice, not a live presenter.
+      </p>
+     </section>
+     <section class="section" id="audio">
+      <h2>
+       Online listening &amp; podcasts
+      </h2>
+      <p>
+       Independent listening resources. Third-party programming belongs to its respective providers. No original station broadcast is claimed.
+      </p>
+      <div class="grid" id="audioGrid">
+      </div>
+      <h3>
+       Proposed BeverlyHillsFM programs
+      </h3>
+      <div class="grid" id="shows">
+      </div>
+     </section>
+     <section class="section" id="explore">
+      <h2>
+       Explore the Beverly Hills lifestyle
+      </h2>
+      <p>
+       Photography is illustrative unless identified as a verified local photograph.
+      </p>
+      <div class="grid" id="categories">
+      </div>
+     </section>
+     <section class="section" id="directory">
+      <h2>
+       Local discovery directory
+      </h2>
+      <div class="row">
+       <input aria-label="Search directory" id="search" placeholder="Search names or categories" type="search"/>
+       <select aria-label="Category" id="filter">
+        <option value="">
+         All categories
+        </option>
+       </select>
+       <button id="favoritesOnly">
+        Show favorites
+       </button>
+      </div>
+      <p class="small">
+       Selected reference listings; confirm locations, hours, credentials and availability on official sites.
+      </p>
+      <div class="grid" id="results">
+      </div>
+     </section>
+     <section class="section" id="events">
+      <h2>
+       Events &amp; personal calendar
+      </h2>
+      <div class="grid">
+       <div class="card">
+        <h3>
+         Official calendars
+        </h3>
+        <a href="https://www.beverlyhills.org/">
+         City of Beverly Hills
+        </a>
+        <br/>
+        <a href="https://lovebeverlyhills.com/">
+         Love Beverly Hills
+        </a>
+        <br/>
+        <a href="https://thewallis.org/">
+         The Wallis
+        </a>
+        <br/>
+        <a href="https://www.rodeodrive-bh.com/">
+         Rodeo Drive
+        </a>
+       </div>
+       <form class="card" id="eventForm">
+        <h3>
+         Save an event
+        </h3>
+        <label>
+         Event name
+         <input id="eventName" maxlength="120" required=""/>
+        </label>
+        <label>
+         Date
+         <input id="eventDate" required="" type="date"/>
+        </label>
+        <button>
+         Save locally
+        </button>
+       </form>
+       <div class="card">
+        <h3>
+         My events
+        </h3>
+        <div id="eventList">
+        </div>
+       </div>
+      </div>
+     </section>
+     <section class="section" id="map">
+      <h2>
+       Explore Beverly Hills on the map
+      </h2>
+      <iframe loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-118.435%2C34.055%2C-118.375%2C34.095&amp;layer=mapnik&amp;marker=34.0736%2C-118.4004" title="OpenStreetMap Beverly Hills">
+      </iframe>
+      <a href="https://www.openstreetmap.org/#map=14/34.0736/-118.4004">
+       Open larger map — © OpenStreetMap contributors
+      </a>
+      <p>
+       <a href="https://www.earthcam.com/">
+        Public webcam directory (external)
+       </a>
+      </p>
+     </section>
+     <section class="section" id="contact">
+      <h2>
+       Studio inquiries &amp; community submissions
+      </h2>
+      <form class="card" id="contactForm">
+       <label>
+        Name
+        <input id="name" maxlength="100" required=""/>
+       </label>
+       <label>
+        Email
+        <input id="email" required="" type="email"/>
+       </label>
+       <label>
+        Inquiry
+        <select id="subject">
+         <option>
+          News tip
+         </option>
+         <option>
+          Community event
+         </option>
+         <option>
+          Podcast guest
+         </option>
+         <option>
+          Business listing correction
+         </option>
+         <option>
+          Advertising and sponsorship
+         </option>
+         <option>
+          Copyright concern
+         </option>
+        </select>
+       </label>
+       <label>
+        Message
+        <textarea id="message" maxlength="3000" required="" rows="5" style="width:100%"></textarea>
+       </label>
+       <button>
+        Prepare email
+       </button>
+       <p aria-live="polite" id="contactStatus">
+        Opens your email application. You must send the message yourself. Do not submit private medical information.
+       </p>
+      </form>
+     </section>
+     <section class="section" id="realestate">
+      <h2>
+       Luxury real estate resources
+      </h2>
+      <p>
+       Independent property research; no listing availability or brokerage service is represented.
+      </p>
+      <a href="https://www.realtor.com/">
+       Realtor.com
+      </a>
+      ·
+      <a href="https://www.sothebysrealty.com/">
+       Sotheby’s International Realty
+      </a>
+     </section>
+     <section class="section" id="policies">
+      <h2>
+       Privacy &amp; terms
+      </h2>
+      <details>
+       <summary>
+        Privacy
+       </summary>
+       <p>
+        Favorites, polls, accessibility settings and personal events are stored locally in your browser. External maps, images, weather and audio services may receive your IP address and have their own privacy policies. Email submissions are sent through your email application. No account is required.
+       </p>
+       <button id="clearData">
+        Clear my local data
+       </button>
+      </details>
+      <details>
+       <summary>
+        Terms, medical and media notices
+       </summary>
+       <p>
+        Information is provided for general informational and entertainment purposes, not medical, legal or investment advice. Verify provider credentials and current details independently. External links are not endorsements. No booking, medical referral or broadcast affiliation is implied. Sponsored placements, if added, must be labeled. Images and audio remain subject to their owners' rights. Contact All4aim@hotmail.com for corrections or rights concerns.
+       </p>
+      </details>
+     </section>
+     <p>
+      ©
+      <span id="year">
+      </span>
+      BeverlyHillsFM.com ·
+      <a href="https://my90210.com/">
+       My90210.com
+      </a>
+      ·
+      <a href="https://90210dr.com/">
+       90210Dr.com
+      </a>
+      ·
+      <a href="https://ivorypalace.com/">
+       IvoryPalace.com
+      </a>
+     </p>
+    </main>
+    <!-- Sidebar -->
+    <aside>
+     <!-- Daily Broadcast Schedule Widget -->
+     <div class="sidebar-widget">
+      <h3 class="widget-title">
+       📻 AIR SCHEDULE
+      </h3>
+      <p>
+       Proposed programming; no scheduled original broadcasts currently available.
+      </p>
+      <a href="#audio">
+       Explore listening resources
+      </a>
+     </div>
+     <!-- Social Pulse Widget 1 -->
+     <div class="sidebar-widget">
+      <h3 class="widget-title">
+       LIFESTYLE GALLERY
+      </h3>
+      <div style="font-size: 0.8rem; margin-bottom: 0.8rem; color: #555;">
+       Illustrative photographs, not a live social feed.
+      </div>
+      <div class="social-grid">
+       <div class="social-thumb" style="background-image: url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&amp;fit=crop&amp;w=300&amp;q=80');">
+       </div>
+       <div class="social-thumb" style="background-image: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&amp;fit=crop&amp;w=300&amp;q=80');">
+       </div>
+       <div class="social-thumb" style="background-image: url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&amp;fit=crop&amp;w=300&amp;q=80');">
+       </div>
+       <div class="social-thumb" style="background-image: url('https://images.unsplash.com/photo-1577495508048-b635879837f1?auto=format&amp;fit=crop&amp;w=300&amp;q=80');">
+       </div>
+       <div class="social-thumb" style="background-image: url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&amp;fit=crop&amp;w=300&amp;q=80');">
+       </div>
+       <div class="social-thumb" style="background-image: url('https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&amp;fit=crop&amp;w=300&amp;q=80');">
+       </div>
+      </div>
+     </div>
+     <!-- Social Pulse Widget 2 -->
+     <div class="sidebar-widget">
+      <h3 class="widget-title">
+       MEDIA GALLERY
+      </h3>
+      <div style="font-size: 0.8rem; margin-bottom: 0.8rem; color: #555;">
+       Illustrative photographs, not a live social feed.
+      </div>
+      <div class="social-grid">
+       <div class="social-thumb" style="background-image: url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&amp;fit=crop&amp;w=300&amp;q=80');">
+       </div>
+       <div class="social-thumb" style="background-image: url('https://images.unsplash.com/photo-1577495508048-b635879837f1?auto=format&amp;fit=crop&amp;w=300&amp;q=80');">
+       </div>
+       <div class="social-thumb" style="background-color: #111; display: flex; align-items: center; justify-content: center; color: var(--gold-bar); font-size: 0.6rem; text-align: center; padding: 4px; font-weight: bold;">
+        BEVERLY HILLS FM
+       </div>
+       <div class="social-thumb" style="background-image: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&amp;fit=crop&amp;w=300&amp;q=80');">
+       </div>
+       <div class="social-thumb" style="background-image: url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&amp;fit=crop&amp;w=300&amp;q=80');">
+       </div>
+       <div class="social-thumb" style="background-image: url('https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&amp;fit=crop&amp;w=300&amp;q=80');">
+       </div>
+      </div>
+     </div>
+    </aside>
+   </div>
+  </div>
+  <!-- Footer -->
+  <footer>
+   <div class="footer-content">
+    <div>
+     <strong>
+      BeverlyHillsFM.com
+     </strong>
+     |
+     <span class="footer-links">
+      <a href="#policies">
+       About Station
+      </a>
+      |
+      <a href="mailto:All4aim@hotmail.com">
+       Studio Contact
+      </a>
+      |
+      <a href="#contact">
+       Sponsor Rates
+      </a>
+      |
+      <a href="#policies">
+       Privacy Policy
+      </a>
+     </span>
+    </div>
+   </div>
+  </footer>
+  <!-- Contact Modal -->
+  <!-- Podcast Modal -->
+  <!-- Story Modal 1 -->
+  <!-- Story Modal 2 -->
+  <!-- Story Modal 3 -->
+  <div aria-label="Audio player" class="player">
+   <strong class="gold">
+    Listening desk
+   </strong>
+   <select aria-label="Audio selection" id="station">
+    <option value="">
+     Select a stream
+    </option>
+    <option disabled="" value="https://stream.zeno.fm/f3wvbbqmdg8uv">
+     Existing stream — permission not verified
+    </option>
+   </select>
+   <audio controls="" id="player" preload="none">
+   </audio>
+   <span aria-live="polite" id="audioStatus">
+    Use provider listening links; embedded stream pending authorization.
+   </span>
+  </div>
+  <script>
+   'use strict';
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),link=(url,label)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`,img=(id,alt)=>`<img loading="lazy" alt="${esc(alt)}" src="https://images.unsplash.com/${id}?auto=format&fit=crop&w=700&q=80" onerror="this.hidden=true">`;
+let data={favorites:[],events:[],poll:{},big:false,contrast:false};
+try{Object.assign(data,JSON.parse(localStorage.getItem('bhfm_v2')||'{}'))}catch(e){}function save(){try{localStorage.setItem('bhfm_v2',JSON.stringify(data))}catch(e){}}function settings(){document.body.classList.toggle('big',data.big);
+document.body.classList.toggle('contrast',data.contrast)}settings();
+$('larger').onclick=()=>{data.big=!data.big;
+settings();
+save()};
+$('contrast').onclick=()=>{data.contrast=!data.contrast;
+settings();
+save()};
+const tz='America/Los_Angeles',dayKey=()=>new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()),dayIndex=()=>Math.floor(Date.parse(dayKey()+'T00:00:00Z')/86400000)||Math.floor(Date.now()/86400000);
+let lastDay='';
+function clock(){let n=new Date();
+$('clock').textContent=n.toLocaleTimeString('en-US',{timeZone:tz});
+$('date').textContent=n.toLocaleDateString('en-US',{timeZone:tz,dateStyle:'full'});
+$('year').textContent=n.getFullYear();
+if(lastDay!==dayKey()){lastDay=dayKey();
+daily()}}setInterval(clock,1000);
+
+const news=[['Beverly Hills Courier','https://beverlyhillscourier.com/'],['Beverly Press','https://beverlypress.com/'],['City of Beverly Hills','https://www.beverlyhills.org/'],['Love Beverly Hills','https://lovebeverlyhills.com/'],['Los Angeles Times','https://www.latimes.com/'],['KTLA','https://ktla.com/'],['ABC7','https://abc7.com/'],['Variety','https://variety.com/'],['The Hollywood Reporter','https://www.hollywoodreporter.com/'],['Rodeo Drive','https://www.rodeodrive-bh.com/']];
+$('newsGrid').innerHTML=news.map(x=>`<div class="card"><h3>${link(x[1],x[0])}</h3><p>Open publisher for current coverage.</p></div>`).join('');
+
+const categories=[['Local & Civic News','photo-1486406146926-c627a92ad1ab','https://www.beverlyhills.org/'],['Fashion & Shopping','photo-1441986300917-64674bd600d8','https://www.rodeodrive-bh.com/'],['Dining & Nightlife','photo-1517248135467-4c7edcad34c4','https://guide.michelin.com/'],['Luxury Real Estate','photo-1600596542815-ffad4c1539a9','https://www.realtor.com/'],['Beauty & Aesthetics','photo-1540555700478-4be289fbecef','https://www.mbc.ca.gov/'],['Entertainment','photo-1517604931442-7e0c8ed2963c','https://variety.com/'],['Hotels & Travel','photo-1566073771259-6a8506099945','https://lovebeverlyhills.com/'],['Events & Galas','photo-1511795409834-ef04bbd61622','https://thewallis.org/'],['Luxury Automobiles','photo-1503376780353-7e6692767b70','https://www.porsche.com/'],['Art & Culture','photo-1577083552431-6e5fd01aa342','https://thewallis.org/'],['Podcasts & Interviews','photo-1590602847861-f357a9332bbc','https://podcasts.apple.com/'],['Discover Beverly Hills','photo-1519501025264-65ba15a82390','https://lovebeverlyhills.com/']];
+$('categories').innerHTML=categories.map(x=>`<article class="card">${img(x[1],'Illustrative '+x[0])}<h3>${esc(x[0])}</h3>${link(x[2],'Explore resources')}</article>`).join('');
+
+const listings=[['Spago','Dining','https://wolfgangpuck.com/'],['The Grill on the Alley','Dining','https://www.thegrill.com/'],['Mr Chow','Dining','https://www.mrchow.com/'],['Funke','Dining','https://www.funkela.com/'],['Cipriani','Dining','https://www.cipriani.com/'],['The Beverly Hills Hotel','Hotels','https://www.dorchestercollection.com/'],['The Peninsula Beverly Hills','Hotels','https://www.peninsula.com/'],['Waldorf Astoria Beverly Hills','Hotels','https://www.hilton.com/'],['Beverly Wilshire','Hotels','https://www.fourseasons.com/'],['Chanel','Shopping','https://www.chanel.com/'],['Gucci','Shopping','https://www.gucci.com/'],['Louis Vuitton','Shopping','https://www.louisvuitton.com/'],['Cartier','Shopping','https://www.cartier.com/'],['Van Cleef & Arpels','Shopping','https://www.vancleefarpels.com/'],['Tiffany & Co.','Shopping','https://www.tiffany.com/'],['Two Rodeo Drive','Shopping','https://www.2rodeo.com/'],['Rodeo Drive Committee','Shopping','https://www.rodeodrive-bh.com/'],['The Wallis','Culture','https://thewallis.org/'],['Beverly Hills City Hall','Civic','https://www.beverlyhills.org/'],['Beverly Gardens Park','Parks','https://www.beverlyhills.org/'],['Greystone Mansion & Gardens','Culture','https://www.beverlyhills.org/'],['Medical Board of California license lookup','Medical resources','https://www.mbc.ca.gov/'],['American Board of Medical Specialties','Medical resources','https://www.abms.org/'],['California Department of Real Estate','Real estate resources','https://www.dre.ca.gov/'],['Realtor.com','Real estate resources','https://www.realtor.com/']];
+let only=false;
+[...new Set(listings.map(x=>x[1]))].forEach(c=>{let o=document.createElement('option');
+o.value=o.textContent=c;
+$('filter').append(o)});
+function render(){let q=$('search').value.toLowerCase(),f=$('filter').value;
+let rows=listings.map((x,i)=>({x,i})).filter(({x,i})=>x.join(' ').toLowerCase().includes(q)&&(!f||x[1]===f)&&(!only||data.favorites.includes(i)));
+$('results').innerHTML=rows.map(({x,i})=>`<div class="card"><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p>${link(x[2],'Official resource')} ${link('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x[0]+' Beverly Hills California'),'Map search')}<p><button data-fav="${i}" aria-pressed="${data.favorites.includes(i)}">${data.favorites.includes(i)?'Remove favorite':'Save favorite'}</button></p></div>`).join('')||'<p>No matching entries.</p>'} $('search').oninput=render;
+$('filter').onchange=render;
+$('favoritesOnly').onclick=()=>{only=!only;
+$('favoritesOnly').textContent=only?'Show all':'Show favorites';
+render()};
+$('results').onclick=e=>{let b=e.target.closest('[data-fav]');
+if(!b)return;
+let i=+b.dataset.fav;
+data.favorites=data.favorites.includes(i)?data.favorites.filter(v=>v!==i):[...data.favorites,i];
+save();
+render()};
+render();
+
+const history=[['City Hall','Beverly Hills City Hall opened in 1932.','https://www.beverlyhills.org/'],['Greystone','Greystone Mansion is a historic estate now owned by the city.','https://www.beverlyhills.org/'],['Beverly Gardens','Beverly Gardens Park stretches along Santa Monica Boulevard.','https://www.beverlyhills.org/'],['The Wallis','The performing arts center incorporates the historic Beverly Hills post office.','https://thewallis.org/']];
+const trivia=[['Which street is famous for luxury shopping?',['Rodeo Drive','Broadway','Sunset Strip'],0],['Which state is Beverly Hills in?',['Nevada','California','Arizona'],1],['Which time zone does Beverly Hills use?',['Eastern','Central','Pacific'],2],['What is Greystone?',['Historic estate','Airport','Rail station'],0]];
+function daily(){let n=dayIndex(),r=listings.filter(x=>x[1]==='Dining'),s=listings.filter(x=>x[1]==='Shopping'),h=history[n%history.length],t=trivia[n%trivia.length];
+$('dailyDate').textContent=$('date').textContent+' • Curated daily rotation';
+let cards=[['Restaurant of the day',r[n%r.length][0],r[n%r.length][2],categories[2][1]],['Business of the day',s[n%s.length][0],s[n%s.length][2],categories[1][1]],['Architecture & history',h[0]+': '+h[1],h[2],categories[3][1]],['Picture of the day',categories[n%categories.length][0],categories[n%categories.length][2],categories[n%categories.length][1]]];
+$('dailyCards').innerHTML=cards.map(x=>`<div class="card">${img(x[3],'Illustrative '+x[0])}<h3>${esc(x[0])}</h3><p>${esc(x[1])}</p>${link(x[2],'Discover more')}</div>`).join('');
+$('question').textContent=t[0];
+$('answers').replaceChildren();
+t[1].forEach((a,i)=>{let b=document.createElement('button');
+b.textContent=a;
+b.onclick=()=>{$('answerResult').textContent=i===t[2]?'Correct!':'Try again.'};
+$('answers').append(b)});
+$('answerResult').textContent='';
+$('voteResult').textContent=data.poll[dayKey()]?'Saved: '+data.poll[dayKey()]:'';
+$('briefing').textContent='Welcome to Beverly Hills FM. Today is '+$('date').textContent+'. Our daily dining discovery is '+r[n%r.length][0]+'. Explore current city announcements and local news using our source links.'}clock();
+$('vote').onclick=()=>{data.poll[dayKey()]=$('poll').value;
+save();
+$('voteResult').textContent='Saved: '+$('poll').value};
+$('speak').onclick=()=>{if(!('speechSynthesis'in window)){alert('Speech is not available in this browser.');
+return}speechSynthesis.cancel();
+speechSynthesis.speak(new SpeechSynthesisUtterance($('briefing').textContent))};
+$('stopSpeech').onclick=()=>{if('speechSynthesis'in window)speechSynthesis.cancel()};
+
+async function weather(){let w=$('weather');
+w.textContent='Loading…';
+try{let r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=34.0736&longitude=-118.4004&current=temperature_2m,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FLos_Angeles',{signal:AbortSignal.timeout(12000)});
+if(!r.ok)throw Error();
+let j=await r.json();
+w.textContent=`${j.current.temperature_2m} °F · Wind ${j.current.wind_speed_10m} mph · Data time ${j.current.time.replace('T',' ')} PT`;
+$('forecast').innerHTML=j.daily.time.map((d,i)=>`<div class="card"><strong>${esc(d)}</strong><br>${esc(j.daily.temperature_2m_min[i])}–${esc(j.daily.temperature_2m_max[i])} °F<br>Rain chance ${esc(j.daily.precipitation_probability_max[i])}%</div>`).join('')}catch(e){w.textContent='Weather unavailable. Use the National Weather Service link.';
+$('forecast').textContent=''}}$('refreshWeather').onclick=weather;
+weather();
+setInterval(()=>{if(!document.hidden)weather()},900000);
+
+const audioLinks=[['Jazz & lounge','https://www.jazzradio.com/'],['Classical','https://www.classicalcalifornia.org/'],['Public radio','https://www.kcrw.com/'],['News audio','https://www.npr.org/'],['Podcast discovery','https://podcasts.apple.com/'],['Internet radio discovery','https://radio.garden/']];
+$('audioGrid').innerHTML=audioLinks.map(x=>`<div class="card">${img('photo-1590602847861-f357a9332bbc','Illustrative recording microphone')}<h3>${esc(x[0])}</h3>${link(x[1],'Listen at provider')}</div>`).join('');
+$('shows').innerHTML=['The 90210 Power Hour','The Beverly Hills Beauty Report','Inside Rodeo Drive','The Beverly Hills Real Estate Report','The Power Lunch','The Hollywood Connection','The Beverly Hills Civic Report','The People of 90210'].map(x=>`<div class="card"><h3>${esc(x)}</h3><p>Proposed series — no episodes published.</p><a href="#contact">Suggest a guest</a></div>`).join('');
+$('station').onchange=()=>{let p=$('player');
+p.pause();
+if(!$('station').value){p.removeAttribute('src');
+p.load();
+return}p.src=$('station').value;
+p.play().catch(()=>{$('audioStatus').textContent='Stream unavailable or playback blocked. Try provider links.'})};
+$('player').onplaying=()=>{$('audioStatus').textContent='Playing third-party audio'};
+$('player').onpause=()=>{$('audioStatus').textContent='Paused'};
+$('player').onerror=()=>{$('audioStatus').textContent='Stream unavailable. Use provider links.'};
+
+function events(){ $('eventList').innerHTML=data.events.map((x,i)=>`<p>${esc(x.date)} — ${esc(x.name)}<br><button data-export="${i}">Calendar file</button> <button data-remove="${i}">Remove</button></p>`).join('')||'No saved events.'}events();
+$('eventForm').onsubmit=e=>{e.preventDefault();
+data.events.push({name:$('eventName').value,date:$('eventDate').value});
+save();
+events();
+e.target.reset()};
+$('eventList').onclick=e=>{let b=e.target;
+if(b.dataset.remove!==undefined){data.events.splice(+b.dataset.remove,1);
+save();
+events()}if(b.dataset.export!==undefined){let x=data.events[+b.dataset.export],d=x.date.replaceAll('-',''),next=new Date(x.date+'T00:00:00Z');
+next.setUTCDate(next.getUTCDate()+1);
+let end=next.toISOString().slice(0,10).replaceAll('-',''),name=x.name.replace(/\\/g,'\\\\').replace(/[,;]/g,'\\$&').replace(/[\r\n]/g,' '),ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//BeverlyHillsFM//Calendar//EN','BEGIN:VEVENT','UID:'+Date.now()+'@beverlyhillsfm.com','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+Z/,'Z'),'DTSTART;VALUE=DATE:'+d,'DTEND;VALUE=DATE:'+end,'SUMMARY:'+name,'END:VEVENT','END:VCALENDAR'].join('\r\n');
+let u=URL.createObjectURL(new Blob([ics],{type:'text/calendar'})),a=document.createElement('a');
+a.href=u;
+a.download='beverly-hills-event.ics';
+a.click();
+setTimeout(()=>URL.revokeObjectURL(u),1000)}};
+$('contactForm').onsubmit=e=>{e.preventDefault();
+location.href='mailto:All4aim@hotmail.com?subject='+encodeURIComponent($('subject').value)+'&body='+encodeURIComponent('Name: '+$('name').value+'\nEmail: '+$('email').value+'\n\n'+$('message').value);
+$('contactStatus').textContent='Email draft requested. Please send it in your email application.'};
+$('clearData').onclick=()=>{if(confirm('Clear your saved favorites, events, polls and settings?')){try{localStorage.removeItem('bhfm_v2')}catch(e){}location.reload()}};
+  </script>
+ </body>
 </html>
